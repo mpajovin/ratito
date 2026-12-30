@@ -1,0 +1,57 @@
+// Motor de "El ratito": la fecha decide los cuatro juegos, iguales en todos los dispositivos.
+const Motor=(D=>{
+function azar(t){
+  let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);
+  return n=>{h=(h+0x6D2B79F5)|0;let x=Math.imul(h^h>>>15,1|h);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)%n};
+}
+const mezcla=(R,a)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const num=d=>Math.round(Date.parse(d+'T00:00Z')/864e5);
+const llana=w=>w.toLowerCase().replace(/ñ/g,'\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0001/g,'ñ');
+// Recorre la lista entera, barajada, antes de repetir nada.
+const turno=(l,n,s)=>mezcla(azar(s+Math.floor(n/l.length)),l)[n%l.length];
+const P5=D.palabras.map(llana).filter(w=>w.length===5);
+const palabra=d=>turno(P5,num(d),'palabra');
+function grupos(d){
+  const R=azar('grupos:'+d);
+  for(;;){
+    const g=mezcla(R,D.grupos).slice(0,3);if(new Set(g.map(x=>x.k)).size<3)continue;
+    const r=g.map(x=>({t:x.t,w:mezcla(R,x.w.filter(w=>g.every(y=>y===x||!y.w.includes(w)))).slice(0,4)}));
+    if(r.some(x=>x.w.length<4))continue;
+    return{g:r,orden:mezcla(R,r.flatMap(x=>x.w))};
+  }
+}
+function suma(d){ // 8 parejas que suman el número del día; como cada número solo casa con uno, nunca se atasca
+  const R=azar('suma:'+d),t=10+R(6),a=mezcla(R,Array.from({length:t>>1},(_,i)=>i+1)),l=[];
+  for(let i=0;i<8;i++){const x=a[i%a.length];l.push(x,t-x)}
+  return{t,n:mezcla(R,l)};
+}
+const N=8;
+function cruci(d){
+  const R=azar('cruci:'+d),L=D.cruci.map(([w,t])=>[llana(w),t]).filter(([w])=>w.length<=7);
+  for(;;){
+    const g={},ws=[],k=(r,c)=>r*20+c;let r0=9,r1=9,c0=9,c1=9;
+    const poner=(w,r,c,v)=>{[...w[0]].forEach((l,i)=>g[k(r+(v?i:0),c+(v?0:i))]=l);ws.push({w:w[0],t:w[1],r,c,v});
+      const e=w[0].length-1;r0=Math.min(r0,r);c0=Math.min(c0,c);r1=Math.max(r1,r+(v?e:0));c1=Math.max(c1,c+(v?0:e))};
+    const cabe=(w,r,c,v)=>{let x=0;const n=w.length,e=n-1;
+      if(Math.max(r1,r+(v?e:0))-Math.min(r0,r)>=N||Math.max(c1,c+(v?0:e))-Math.min(c0,c)>=N)return 0;
+      const G=(i,s=0)=>g[k(r+(v?i:s),c+(v?s:i))];if(G(-1)||G(n))return 0;
+      for(let i=0;i<n;i++){const a=G(i);if(a){if(a!==w[i]||(i&&G(i-1)))return 0;x++}else if(G(i,1)||G(i,-1))return 0}
+      return x<n?x:0};
+    const bolsa=mezcla(R,L).slice(0,50),i0=bolsa.findIndex(w=>w[0].length>=5);poner(bolsa.splice(i0,1)[0],9,9,0);
+    for(const w of bolsa){
+      if(ws.length===7)break;
+      const o=[];for(const h of ws)[...h.w].forEach((l,i)=>[...w[0]].forEach((m,j)=>{if(l===m){const v=h.v?0:1,r=h.r+(h.v?i:0)-(v?j:0),c=h.c+(h.v?0:i)-(v?0:j),x=cabe(w[0],r,c,v);if(x)for(let q=0;q<x;q++)o.push([r,c,v])}}));
+      if(o.length)poner(w,...o[R(o.length)]);
+    }
+    if(ws.length<7)continue;
+    ws.forEach(w=>{w.r-=r0;w.c-=c0});const al=r1-r0+1,an=c1-c0+1;
+    ws.sort((a,b)=>a.r*N+a.c-b.r*N-b.c||a.v-b.v);let u=0,pr='';
+    ws.forEach(w=>{const p=w.r+','+w.c;if(p!==pr)u++;pr=p;w.n=u;w.cel=[...w.w].map((_,i)=>(w.r+(w.v?i:0))*an+w.c+(w.v?0:i))});
+    ws.sort((a,b)=>a.v-b.v||a.n-b.n);
+    const sol=Array(al*an).fill('');ws.forEach(w=>w.cel.forEach((x,i)=>sol[x]=w.w[i]));
+    return{al,an,ws,sol};
+  }
+}
+return{palabra,grupos,suma,cruci,llana,num,P5};
+})(typeof DATOS==='undefined'?require('./datos.js'):DATOS);
+if(typeof module!=='undefined')module.exports=Motor;

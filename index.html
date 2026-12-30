@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El ratito</title>
+<meta name="claude:search" content="A daily page in Spanish with four short, easy puzzles: guess a five-letter word, sort twelve words into three groups, clear a board by pairing numbers that add up to the day's target, and a small crossword. Up to four family players (Mamá, Papá, Hijo, Hija) pick a character and compare stars on a scoreboard. Large type on cobalt blue with yellow and white Spanish tiles. Similar to a daily newspaper puzzle page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-title" content="El ratito">
+<link rel="icon" href="icono.png">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#1d4fa0,#0b1f45);--pan:light-dark(#fff,#17336a);--ink:light-dark(#0c2350,#f2f6ff);--soft:light-dark(#44577f,#b9c9ec);--cell:light-dark(#e4ecfa,#264785);--sun:#ffc928;--blue:light-dark(#1d4fa0,#5b93ee);--red:light-dark(#c22f1d,#ff9a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:#fff;font:19px/1.4 "Atkinson Hyperlegible",Verdana,Arial,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2,.nm{font-family:"Baloo 2","Arial Rounded MT Bold",Verdana,sans-serif;font-weight:800;line-height:1.05}
+button,a.b{font:inherit;font-weight:700;color:var(--ink);background:var(--pan);border:0;border-radius:14px;min-height:54px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.w{max-width:560px;margin:auto;padding:0 12px 40px}
+.st{color:var(--sun);letter-spacing:1px;white-space:nowrap}
+.pr{background:var(--sun)!important;color:#0c2350!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.az{height:44px;display:block;width:100%}
+#hub header{padding:16px 4px 14px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px}
+h1{font-size:50px}#date{font-size:19px;grid-column:1/-1}#tot{text-align:right;font-weight:700;line-height:1.15}#tot b{font-size:34px;color:var(--sun)}
+#list{display:grid;gap:10px}
+.g{display:grid;grid-template-columns:66px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:9px 14px 9px 9px;font-weight:400;font-size:17px;line-height:1.2}
+.g svg{width:66px;height:66px;border-radius:9px}.g .nm{display:block;font-size:25px}.g .st{font-size:22px;color:light-dark(#b07800,#ffc928)}.g .go{font-weight:700;color:var(--blue)}
+#share{margin-top:16px;display:grid;gap:10px}#share p{font-size:18px}
+a.b,#copy{display:grid;place-items:center;text-align:center;line-height:1.15;font-size:18px;text-decoration:none;padding:0 18px}.two{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+#yo{grid-column:1/-1;display:flex;align-items:center;gap:10px;text-align:left;padding:4px 14px 4px 6px;font-size:18px;justify-self:start}#yo svg{width:42px;height:42px}#yo small{font-weight:400;font-size:16px;color:var(--soft)}
+#quien{text-align:center;padding-top:22px}#quien p{margin:4px 0 14px}#quien .two{grid-template-columns:1fr 1fr}#quien .two button{padding:16px 8px;font-size:26px}#quien svg{width:min(120px,30vw);display:block;margin:0 auto 8px}#quien .inv{margin-top:14px;background:none;color:#fff;border:2px solid #ffffff80;width:100%}
+#marca{background:var(--pan);color:var(--ink);border-radius:18px;padding:16px 14px;margin-top:20px}#marca h2{font-size:25px}#marca .ya{font-size:14px}#marca .yo{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}#marca h2+p{font-size:17px;color:var(--soft);line-height:1.25;margin-top:4px}
+#marca table{width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0 4px;font-size:18px}#marca th:first-child{width:29%}#marca th{font-weight:700;text-align:center;padding:4px 2px}#marca th svg{width:46px;height:46px;display:block;margin:auto}#marca td{padding:9px 2px;border-top:1px solid light-dark(#cbd7ee,#36559a);text-align:center;white-space:nowrap}#marca td:first-child{text-align:left;white-space:normal;line-height:1.15;font-size:16px}
+#marca .st{color:light-dark(#b07800,#ffc928);font-size:20px}#marca .tt td{font-weight:700;font-size:24px}#marca .tt td:first-child{font-size:18px}#marca .gana{background:var(--sun);color:#0c2350;border-radius:10px}
+.vs{background:var(--sun);color:#0c2350;border-radius:12px;padding:10px;text-align:center;font-weight:700;font-size:20px;margin-top:10px}
+.cu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin:10px 0 14px;line-height:1.15;font-size:17px}.cu b{display:block;font-size:34px}
+#prev{margin-top:22px;background:none;color:#fff;border:2px solid #ffffff80;width:100%}
+</style>
+<svg class="az" aria-hidden="true"><defs><pattern id="z" width="44" height="44" patternUnits="userSpaceOnUse"><path fill="#fff" d="M0 0h44v44H0z"/><path fill="#1d4fa0" d="M22 3q6 12 19 19-13 7-19 19Q16 29 3 22 16 15 22 3z"/><circle cx="22" cy="22" r="6" fill="#ffc928"/><g fill="#3f86dd"><circle r="9"/><circle cx="44" r="9"/><circle cy="44" r="9"/><circle cx="44" cy="44" r="9"/></g><path d="M0 0h44v44H0z" fill="none" stroke="#0c2350" stroke-opacity=".35"/></pattern></defs><rect width="100%" height="44" fill="url(#z)"/></svg>
+<div class="w" id="quien" hidden><h1>El ratito</h1><p>¿Quién va a jugar?</p><div class="two" id="car"></div><button class="inv" data-q="tu">Solo quiero probarlo</button></div>
+<div class="w" id="hub">
+<header><h1>El ratito</h1><p id="tot"></p><p id="date"></p><button id="yo"></button></header>
+<div id="list"></div>
+<div id="share"></div>
+<section id="marca"></section>
+<button id="prev"></button>
+</div>
+<style>
+#play>header{display:flex;align-items:center;gap:12px;padding:8px 0 6px}#back{padding:0 16px;font-size:18px}#play h2{font-size:27px;flex:1}
+#how{font-size:18px;line-height:1.3;padding-bottom:8px}
+#box{background:var(--pan);color:var(--ink);border-radius:18px;padding:12px}
+#msg{min-height:32px;font-weight:700;text-align:center;padding:6px 4px;line-height:1.25}
+.acts{display:flex;gap:10px;margin-top:10px}.acts button{flex:1;background:var(--cell)}
+#done{background:var(--sun);color:#0c2350;border-radius:18px;padding:16px;margin-top:12px;text-align:center}#done b{font-size:30px;display:block;letter-spacing:3px}#done p{margin:4px 0 12px}#done button{background:#0c2350;color:#fff;width:100%}
+/* palabra */
+.rw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;max-width:310px;margin:0 auto 5px}
+.rw span{aspect-ratio:1.42;display:grid;place-items:center;border-radius:9px;background:var(--cell);font-weight:700;font-size:29px}
+.rw .a{background:#1d4fa0;color:#fff}.rw .p{background:var(--sun);color:#0c2350}.rw .n{background:light-dark(#8b95aa,#0c1d40);color:#fff}.rw .cur{box-shadow:inset 0 0 0 3px var(--blue)}
+.kb{display:grid;gap:6px;margin-top:4px}.kb div{display:flex;gap:4px;justify-content:center}
+.kb button{flex:1 1 0;max-width:52px;min-height:48px;padding:0;border-radius:8px;background:var(--cell);font-size:21px}.kb .del{flex:1.7;max-width:80px;font-size:16px}
+.kb .a{background:#1d4fa0;color:#fff}.kb .p{background:var(--sun);color:#0c2350}.kb .n{background:light-dark(#8b95aa,#0c1d40);color:#fff}
+.key{display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:center;font-size:15px;margin-bottom:8px}.key i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+/* grupos */
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gr button{background:var(--cell);min-height:68px;padding:2px;font-size:clamp(14px,4.3vw,20px);line-height:1.1}.gr .on{background:#1d4fa0;color:#fff}.gr .tip{box-shadow:0 0 0 4px var(--sun)}
+.ok{border-radius:14px;padding:10px;text-align:center;margin-bottom:8px;font-size:18px;line-height:1.25;color:#0c2350}.ok b{display:block;font-size:20px}
+/* suma */
+.su{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:380px;margin:auto}
+.su button{aspect-ratio:1;min-height:0;padding:0;font-size:34px;background:var(--cell)}.su .on{background:#1d4fa0;color:#fff}.su .tip{box-shadow:0 0 0 5px var(--sun)}
+.su span{aspect-ratio:1;border-radius:14px;border:2px dashed light-dark(#c3d0ea,#36559a)}
+.obj{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:21px;margin-bottom:12px}.obj b{background:var(--sun);color:#0c2350;border-radius:12px;padding:2px 16px;font-size:38px;line-height:1.25}
+/* crucigrama */
+.cr{display:grid;gap:3px;margin:auto}.cr button{position:relative;aspect-ratio:1;min-height:0;padding:0;border-radius:6px;background:var(--cell);font-size:clamp(19px,6vw,27px);line-height:1}
+.cr .l{background:light-dark(#bcd2f7,#3a62ad)}.cr .s{background:var(--sun);color:#0c2350}.cr .k{background:#1d4fa0;color:#fff}.cr .bad{color:var(--red)}.cr small{position:absolute;top:2px;left:4px;font-size:13px;line-height:1;font-weight:400}
+.cl{display:grid;grid-template-columns:50px minmax(0,1fr) 50px;gap:8px;align-items:center;margin:10px 0 6px;text-align:center;line-height:1.2;min-height:62px}.cl button{background:var(--cell);font-size:26px;padding:0;height:62px}
+</style>
+<div class="w" id="play" hidden>
+<header><button id="back">‹ Volver</button><h2 id="nm" tabindex="-1"></h2></header>
+<p id="how"></p>
+<div id="box"><div id="area"></div><p id="msg" role="status"></p><div id="pad"></div></div>
+<div id="done" hidden></div>
+</div>
+<script src="config.js"></script><script src="datos.js"></script><script src="cinco.js"></script><script src="motor.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),U=s=>s.toUpperCase();
+const madrid=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+const nice=(k,o)=>new Intl.DateTimeFormat('es-ES',{timeZone:'UTC',...o}).format(new Date(k+'T12:00Z'));
+const antes=(k,n)=>new Date(Date.parse(k+'T00:00Z')-n*864e5).toISOString().slice(0,10);
+const mem={},store={get(k){try{return JSON.parse(localStorage.getItem(k))||mem[k]}catch{return mem[k]}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const T='<path fill="#fff" d="M0 0h66v66H0z"/>',tx=(x,y,t,f,s=22)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Verdana,sans-serif" font-weight="700" font-size="${s}" fill="${f}">${t}</text>`;
+const J=[
+ ['palabra','La palabra','Cinco letras. Te damos la primera.',T+'<path fill="#1d4fa0" d="M5 18h27v30H5z"/><path fill="#ffc928" d="M34 18h27v30H34z"/>'+tx(18.500,41,'A','#fff')+tx(47.500,41,'Z','#0c2350'),'Adivina la palabra del día. Tienes seis intentos y la primera letra puesta.'],
+ ['grupos','Los tres grupos','Junta las palabras de cuatro en cuatro.','<path fill="#ffc928" d="M0 0h66v22H0z"/><path fill="#fff" d="M0 22h66v22H0z"/><path fill="#3f86dd" d="M0 44h66v22H0z"/><g fill="#0c2350">'+[11,33,55].map(y=>[12,26,40,54].map(x=>`<circle cx="${x}" cy="${y}" r="4.500"/>`).join('')).join('')+'</g>','Hay tres grupos de cuatro palabras. Toca las cuatro que van juntas y pulsa Comprobar.'],
+ ['suma','Suma y vacía','Junta números de dos en dos.','<path fill="#1d4fa0" d="M0 0h66v66H0z"/><rect x="5" y="7" width="26" height="26" rx="5" fill="#fff"/><rect x="35" y="7" width="26" height="26" rx="5" fill="#fff"/><rect x="13" y="38" width="40" height="22" rx="5" fill="#ffc928"/>'+tx(18,28,7,'#0c2350')+tx(48,28,5,'#0c2350')+tx(33,56,12,'#0c2350',19),'Toca dos números que sumen el del día. Desaparecen. Vacía el tablero.'],
+ ['crucigrama','Crucigrama','Siete palabras fáciles.','<path fill="#0c2350" d="M0 0h66v66H0z"/><path fill="#fff" d="M23 4h19v19H23zM4 24h18v18H4zM23 24h19v18H23zM43 24h19v18H43zM23 43h19v19H23z"/>'+tx(32.500,20,'M','#1d4fa0',17)+tx(13,39,'P','#1d4fa0',17)+tx(32.500,39,'A','#1d4fa0',17)+tx(52.500,39,'N','#1d4fa0',17)+tx(32.500,59,'R','#1d4fa0',17),'Toca una casilla y escribe. Cada palabra se pone azul cuando está bien.']];
+let day,today,S,G,yo=null,R={},casa='',cur=null,sel=null,dir=0,pick=[],buf='';
+const est=n=>'★'.repeat(n)+'☆'.repeat(3-n),pt=k=>S[k].st||0,total=()=>J.reduce((a,j)=>a+pt(j[0]),0);
+const save=()=>store.set('ratito2:'+yo+':'+day,S),say=t=>$('msg').textContent=t||'';
+function load(d){
+  day=d;S=Object.assign({palabra:{l:[],h:[]},grupos:{ok:[],e:0},suma:{q:[],e:0},crucigrama:{b:null,h:0}},store.get('ratito2:'+yo+':'+d));
+  G={palabra:Motor.palabra(d),grupos:Motor.grupos(d),suma:Motor.suma(d),crucigrama:Motor.cruci(d)};
+  S.crucigrama.b??=G.crucigrama.sol.map(()=>'');
+}
+// --- Jugadores y marcador. R[fecha][persona][juego] = estrellas
+const NOM={mama:'Mamá',papa:'Papá',hijo:'Hijo',hija:'Hija'},P=Object.keys(NOM);
+const CARA={
+ mama:'<circle cx="50" cy="50" r="48" fill="#ffb3a6"/><path d="M20 78V44Q20 14 50 14t30 30v34z" fill="#6b3a22"/><path d="M24 98q2-22 26-22t26 22a48 48 0 0 1-52 0z" fill="#c22f1d"/><path d="M43 66h14v14q-7 6-14 0z" fill="#eab48f"/><ellipse cx="50" cy="50" rx="21" ry="24" fill="#f8d2b3"/><path d="M28 46q2-24 24-24 20 0 21 24-10-3-16-14-8 12-29 14z" fill="#6b3a22"/><g fill="#0c2350"><circle cx="42" cy="51" r="3"/><circle cx="58" cy="51" r="3"/></g><path d="M41 61q9 9 18 0z" fill="#fff" stroke="#0c2350" stroke-width="2" stroke-linejoin="round"/><g fill="#ffc928"><circle cx="28" cy="60" r="4"/><circle cx="72" cy="60" r="4"/></g>',
+ papa:'<circle cx="50" cy="50" r="48" fill="#a9cbff"/><path d="M22 97q2-21 28-21t28 21a48 48 0 0 1-56 0z" fill="#2c7a5a"/><path d="M43 66h14v14q-7 6-14 0z" fill="#dba27d"/><ellipse cx="50" cy="48" rx="22" ry="25" fill="#f0c19c"/><path d="M27 50q-4-18 5-25 4 4 1 25zM73 50q4-18-5-25-4 4-1 25z" fill="#b9bcc6"/><path d="M32 27q18-13 36 0-18-5-36 0z" fill="#b9bcc6"/><g fill="#fff9" stroke="#0c2350" stroke-width="2.5"><circle cx="41" cy="48" r="8"/><circle cx="59" cy="48" r="8"/><path d="M49 47h2"/></g><g fill="#0c2350"><circle cx="41" cy="49" r="2.600"/><circle cx="59" cy="49" r="2.600"/></g><path d="M38 62q6-6 12-2 6-4 12 2-6 4-12 1-6 3-12-1z" fill="#b9bcc6" stroke="#0c2350" stroke-width="1.500"/>',
+ hijo:'<circle cx="50" cy="50" r="48" fill="#ffe08a"/><path d="M22 97q2-21 28-21t28 21a48 48 0 0 1-56 0z" fill="#e0662b"/><path d="M43 66h14v14q-7 6-14 0z" fill="#d9a57f"/><ellipse cx="50" cy="49" rx="21" ry="24" fill="#f3c8a4"/><path d="M28 48q-5-26 14-30 6-6 14-2 20 2 16 32-3-10-8-15-14 4-26-1-7 5-10 16z" fill="#3b2418"/><g fill="#0c2350"><circle cx="42" cy="50" r="3"/><circle cx="58" cy="50" r="3"/></g><path d="M41 61q9 8 18 0" fill="none" stroke="#0c2350" stroke-width="3" stroke-linecap="round"/>',
+ hija:'<circle cx="50" cy="50" r="48" fill="#cdb8f2"/><path d="M66 26q24 0 20 40-3 8-8 2 2-22-14-30z" fill="#c47a1f"/><path d="M23 98q2-22 27-22t27 22a48 48 0 0 1-54 0z" fill="#1d8a8a"/><path d="M43 66h14v14q-7 6-14 0z" fill="#eab48f"/><ellipse cx="50" cy="50" rx="20" ry="23" fill="#fbdcc2"/><path d="M28 50q-3-32 22-32t22 32q-4-14-14-20-12 10-30 20z" fill="#c47a1f"/><circle cx="68" cy="29" r="6" fill="#e0407a"/><g fill="#0c2350"><circle cx="42" cy="51" r="3"/><circle cx="58" cy="51" r="3"/></g><path d="M42 61q8 8 16 0z" fill="#fff" stroke="#0c2350" stroke-width="2" stroke-linejoin="round"/><g fill="#ff9d8f"><circle cx="37" cy="59" r="3"/><circle cx="63" cy="59" r="3"/></g>'};
+const cara=q=>`<svg viewBox="0 0 100 100" aria-hidden="true">${CARA[q]||'<circle cx="50" cy="50" r="48" fill="#ffc928"/><path d="M37 42q0-14 14-14t14 13q0 8-14 14v8M51 74v4" fill="none" stroke="#0c2350" stroke-width="7" stroke-linecap="round"/>'}</svg>`;
+const ids=()=>J.map(j=>j[0]),de=(d,q)=>R[d]?.[q]||{},tot=(d,q)=>ids().reduce((a,k)=>a+(de(d,q)[k]||0),0),todos=(d,q)=>ids().every(k=>de(d,q)[k]);
+const pon=(d,q,k,v)=>{((R[d]??={})[q]??={})[k]??=v;store.set('ratito2:marcador',R)};
+const ruta1=()=>`${BASE.replace(/\/$/,'')}/casas/${casa}`,red=()=>!!(BASE&&casa);
+async function manda(){ // envía lo que falte; el primer resultado de cada juego es el que vale
+  if(!red())return;
+  for(const x of store.get('ratito2:pend')||[]){
+    try{const r=await fetch(`${ruta1()}/${x.join('/')}.json`,{method:'PUT',body:JSON.stringify(R[x[0]][x[1]][x[2]])});if(!r.ok&&r.status!==401)throw 0}catch{return}
+    store.set('ratito2:pend',(store.get('ratito2:pend')||[]).filter(y=>y.join()!==x.join()));
+  }
+}
+let trae=false,aviso='';
+async function sinc(){
+  if(!red()||trae)return;trae=true;
+  try{await manda();const r=await fetch(ruta1()+'.json',{cache:'no-store'});if(!r.ok)throw 0;const v=await r.json()||{};
+    const pend=(store.get('ratito2:pend')||[]).map(x=>x.join());
+    for(const d in v)for(const q of P)for(const k of ids()){const n=v[d]?.[q]?.[k];if(n>=1&&n<=3&&!pend.includes([d,q,k].join()))((R[d]??={})[q]??={})[k]=n}
+    store.set('ratito2:marcador',R);aviso='';
+  }catch{aviso='Sin conexión: el marcador puede no estar al día.'}
+  trae=false;if(yo&&!cur)marca();
+}
+// Un día cuenta si juegan al menos dos. El de hoy se cierra cuando terminan los cuatro, o al cambiar de día.
+const juegan=d=>P.filter(q=>tot(d,q)),vale=d=>juegan(d).length>1,cerrado=d=>vale(d)&&(d!==today||P.every(q=>todos(d,q)));
+const primeros=d=>{const m=Math.max(...P.map(q=>tot(d,q)));return P.filter(q=>m&&tot(d,q)===m)};
+const lista=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' y '+l.at(-1);
+function marca(){
+  const visto=yo==='tu'||J.every(j=>pt(j[0])),cab=`<thead><tr><th></th>${P.map(q=>`<th${q===yo?' class="yo"':''}>${cara(q)}${NOM[q]}</th>`).join('')}</tr></thead>`;
+  const f=(k,q)=>{const n=de(day,q)[k];return!n?'–':yo!=='tu'&&q!==yo&&!pt(k)?'<span class="ya">hecho</span>':`<span class="st" aria-label="${n} de 3 estrellas">${n}★</span>`};
+  const v=vale(day),p=primeros(day);
+  let h=`<h2>Marcador ${day===today?'de hoy':'de ayer'}</h2>${visto?'':'<p>Lo de los demás se ve cuando terminas cada juego.</p>'}<table>${cab}<tbody>${J.map(([k,n])=>`<tr><td>${n}</td>${P.map(q=>`<td>${f(k,q)}</td>`).join('')}</tr>`).join('')}<tr class="tt"><td>Total</td>${P.map(q=>`<td${visto&&v&&p.includes(q)?' class="gana"':''}>${!tot(day,q)?'–':visto||q===yo?tot(day,q):'?'}</td>`).join('')}</tr></tbody></table>`;
+  if(visto&&v)h+=`<p class="vs">${p.length>1?(cerrado(day)?'Empate: ':'De momento empatan ')+lista(p.map(q=>NOM[q])):(cerrado(day)?day===today?'Hoy gana ':'Ganó ':'De momento gana ')+NOM[p[0]]}</p>`;
+  else if(visto&&yo!=='tu')h+='<p class="vs">Falta que juegue alguien más</p>';
+  const ds=Object.keys(R).filter(d=>cerrado(d)&&(d!==today||visto)).sort().reverse();
+  if(ds.length){
+    let n=0;for(let i=vale(today)?0:1;vale(antes(today,i));i++)n++;
+    h+=`<h2 style="margin-top:22px">Días ganados</h2><p>Si hay empate, cuenta para todos los empatados.</p><div class="cu">${P.map(q=>`<span><b>${ds.filter(d=>primeros(d).includes(q)).length}</b>${NOM[q]}</span>`).join('')}</div>${n>1?`<p class="vs">Lleváis ${n} días seguidos jugando en familia</p>`:''}<h2 style="margin-top:22px">Últimos días</h2><table>${cab}<tbody>${ds.slice(0,7).map(d=>`<tr><td>${d===today?'Hoy':nice(d,{weekday:'short',day:'numeric'})}</td>${P.map(q=>`<td${primeros(d).includes(q)?' class="gana"':''}>${tot(d,q)||'–'}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+  if(aviso)h+=`<p style="font-size:16px;margin-top:8px">${aviso}</p>`;
+  $('marca').innerHTML=h;
+}
+function elige(){$('quien').hidden=false;$('hub').hidden=$('play').hidden=true;$('car').innerHTML=P.map(q=>`<button data-q="${q}">${cara(q)}${NOM[q]}</button>`).join('');scrollTo(0,0)}
+function hub(){
+  const c=nice(day,{weekday:'long',day:'numeric',month:'long'});$('date').textContent=U(c[0])+c.slice(1);
+  $('tot').innerHTML=`<b>${total()}</b> de 12<br>estrellas`;
+  $('yo').innerHTML=cara(yo)+`<span>${NOM[yo]||'De prueba'}<br><small>Cambiar</small></span>`;
+  $('list').innerHTML=J.map(([k,n,d,s])=>`<button class="g" data-k="${k}"><svg viewBox="0 0 66 66" aria-hidden="true">${s}</svg><span><span class="nm">${n}</span>${d}</span>${pt(k)?`<span class="st" aria-label="${pt(k)} de 3 estrellas">${est(pt(k))}</span>`:'<span class="go">Jugar</span>'}</button>`).join('');
+  $('share').innerHTML='';
+  if(J.every(j=>pt(j[0]))){
+    const t=`El ratito, ${nice(day,{day:'numeric',month:'long'})}\n${NOM[yo]?NOM[yo]+': ':''}${total()} de 12 estrellas\n`+J.map(j=>est(pt(j[0]))+' '+j[1]).join('\n');
+    $('share').innerHTML=`<p>¡Todo hecho! Mañana hay cuatro juegos nuevos.</p><div class="two"><a class="b pr" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">Enviar por WhatsApp</a><button id="copy">Copiar</button></div>`;
+    $('copy').onclick=async e=>{try{await navigator.clipboard.writeText(t);e.target.textContent='Copiado'}catch{e.target.textContent='No se pudo'}};
+  }
+  marca();
+  $('prev').textContent=day===today?'Jugar los de ayer':'Volver a los de hoy';
+}
+function gana(k,st,t){
+  S[k].st=st;save();if(NOM[yo]){pon(day,yo,k,st);if(red()){store.set('ratito2:pend',[...(store.get('ratito2:pend')||[]),[day,yo,k]]);sinc()}}say(t);fin();$('done').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function fin(){
+  const st=pt(cur);$('done').hidden=!st;if(!st)return;
+  const nx=J.find(j=>!pt(j[0]));
+  $('done').innerHTML=`<b aria-label="${st} de 3 estrellas">${est(st)}</b><p>${st===3?'¡Perfecto!':st===2?'¡Muy bien!':'¡Hecho!'}</p><button id="nx">${nx?'Siguiente: '+nx[1]:'Ver el resultado'}</button>`;
+  $('nx').onclick=()=>go(nx?nx[0]:'');
+}
+const teclas=c=>`<div class="kb">${['qwertyuiop','asdfghjklñ','zxcvbnm'].map((r,i)=>`<div>${[...r].map(l=>`<button data-l="${l}" class="${c?.[l]||''}">${U(l)}</button>`).join('')}${i===2?'<button class="del" data-l="<">Borrar</button>':''}</div>`).join('')}</div>`;
+// --- La palabra
+const pinta=(g,s)=>{const r=Array(5).fill('n'),q=[...s];[...g].forEach((l,i)=>{if(q[i]===l){r[i]='a';q[i]=0}});[...g].forEach((l,i)=>{if(r[i]==='n'){const j=q.indexOf(l);if(j>=0){r[i]='p';q[j]=0}}});return r};
+const V={
+palabra(){
+  const s=S.palabra,w=G.palabra,c={},rk={n:1,p:2,a:3};
+  let h='<div class="key"><span><i style="background:#1d4fa0"></i>en su sitio</span><span><i style="background:#ffc928"></i>en otro sitio</span><span><i style="background:#8b95aa"></i>no está</span></div>';
+  for(let i=0;i<6;i++){
+    const g=s.l[i],act=i===s.l.length&&!s.st,t=g||(act?(w[0]+buf).padEnd(5):'     '),p=g&&pinta(g,w);
+    if(g)[...g].forEach((l,j)=>{if(!c[l]||rk[p[j]]>rk[c[l]])c[l]=p[j]});
+    h+=`<div class="rw">${[...t].map((l,j)=>`<span class="${p?p[j]:act&&j===buf.length+1?'cur':''}">${l===' '&&act&&s.h.includes(j)?`<span style="opacity:.45;background:none">${U(w[j])}</span>`:U(l)}</span>`).join('')}</div>`;
+  }
+  $('area').innerHTML=h;$('pad').innerHTML=s.st?'':teclas(c)+'<div class="acts"><button data-a="hint">Pista</button><button data-a="ok" class="pr">Enviar</button></div>';
+  if(s.st&&!$('msg').textContent)say('La palabra era '+U(w)+'.');
+},
+grupos(){
+  const s=S.grupos,g=G.grupos.g,bg=['#ffc928','#a9cbff','#ffb3a6'];
+  $('area').innerHTML=s.ok.map(i=>`<div class="ok" style="background:${bg[i]}"><b>${g[i].t}</b>${g[i].w.join(', ')}</div>`).join('')
+    +`<div class="gr">${G.grupos.orden.filter(w=>!s.ok.some(i=>g[i].w.includes(w))).map(w=>`<button data-w="${w}" class="${pick.includes(w)?'on':''}" aria-pressed="${pick.includes(w)}">${w}</button>`).join('')}</div>`;
+  $('pad').innerHTML=s.st?'':`<div class="acts"><button data-a="hint">Pista</button><button data-a="ok" class="pr"${pick.length===4?'':' disabled'}>Comprobar</button></div>`;
+},
+suma(){
+  const s=S.suma,{t,n}=G.suma;
+  $('area').innerHTML=`<p class="obj">Dos que sumen <b>${t}</b></p><div class="su">${n.map((v,i)=>s.q.includes(i)?'<span></span>':`<button data-i="${i}" class="${i===sel?'on':''}" aria-pressed="${i===sel}">${v}</button>`).join('')}</div>`;
+  $('pad').innerHTML=s.st?'':'<div class="acts"><button data-a="hint">Pista</button></div>';
+},
+crucigrama(){
+  const s=S.crucigrama,{al,an,ws,sol}=G.crucigrama,b=s.b;
+  if(sel===null&&!s.st){sel=ws[0].cel[0];dir=ws[0].v}
+  const w=pal(),bien=ws.filter(x=>x.cel.every(i=>b[i]===sol[i])).flatMap(x=>x.cel),lleno=ws.filter(x=>x.cel.every(i=>b[i])&&!x.cel.every(i=>b[i]===sol[i])).flatMap(x=>x.cel);
+  $('area').innerHTML=`<div class="cr" style="grid-template-columns:repeat(${an},minmax(0,1fr));max-width:${an*41}px">${sol.map((l,i)=>{if(!l)return'<span></span>';const n=ws.find(x=>x.cel[0]===i)?.n;return`<button data-i="${i}" aria-label="Casilla ${n||''} ${b[i]?U(b[i]):'vacía'}" class="${bien.includes(i)?'k ':w?.cel.includes(i)?'l ':''}${i===sel&&!s.st?'s ':''}${lleno.includes(i)&&!bien.includes(i)?'bad':''}">${n?`<small>${n}</small>`:''}${U(b[i])}</button>`}).join('')}</div>`
+    +(s.st?'':`<div class="cl"><button data-a="ant" aria-label="Palabra anterior">‹</button><span><b>${w.n} ${w.v?'vertical':'horizontal'}</b><br>${w.t} (${w.w.length})</span><button data-a="sig" aria-label="Palabra siguiente">›</button></div>`);
+  $('pad').innerHTML=s.st?'':teclas()+'<div class="acts"><button data-a="hint">Pista: pon esta letra</button></div>';
+}};
+const pal=()=>{const c=G.crucigrama.ws.filter(x=>x.cel.includes(sel));return c.find(x=>x.v===dir)||c[0]};
+const draw=()=>{V[cur]();fin()};
+function letra(l){
+  if(pt(cur))return;
+  if(cur==='palabra'){say('');if(l==='<')buf=buf.slice(0,-1);else if(buf.length<4)buf+=l;return draw()}
+  if(cur!=='crucigrama')return;
+  const{ws,sol}=G.crucigrama,b=S.crucigrama.b,w=pal(),k=w.cel.indexOf(sel);
+  const fija=i=>ws.some(x=>x.cel.includes(i)&&x.cel.every(j=>b[j]===sol[j]));say('');
+  if(l==='<'){if(b[sel]&&!fija(sel))b[sel]='';else if(k){sel=w.cel[k-1];if(!fija(sel))b[sel]=''}save();return draw()}
+  if(!fija(sel))b[sel]=l;
+  if(w.cel.every(i=>b[i]===sol[i])){const q=ws.indexOf(w),n=[...ws.slice(q+1),...ws.slice(0,q)].find(x=>!x.cel.every(i=>b[i]===sol[i]));if(n){dir=n.v;sel=n.cel.find(i=>b[i]!==sol[i])}}
+  else sel=w.cel.slice(k+1).find(i=>!fija(i))??sel;
+  save();draw();cruFin();
+  if(!pt(cur)&&w.cel.every(i=>b[i])&&!w.cel.every(i=>b[i]===sol[i]))say('Esa palabra no es. Prueba otra.');
+}
+const cruFin=()=>{const c=S.crucigrama;if(!c.st&&G.crucigrama.sol.every((l,i)=>c.b[i]===l)){sel=null;c.st=c.h<1?3:c.h<4?2:1;draw();gana('crucigrama',c.st,'¡Crucigrama completo!')}};
+function par(i){
+  const s=S.suma,{t,n}=G.suma;
+  if(sel===null||sel===i){sel=sel===i?null:i;say(sel===null?'':`${n[i]} y… ¿cuál más?`);return draw()}
+  const p=sel,a=n[p],b=n[i];sel=null;
+  if(a+b===t){s.q.push(p,i);say(`${a} + ${b} = ${t}`)}else{s.e++;say(`${a} + ${b} son ${a+b}. Buscamos ${t}.`)}
+  save();if(s.q.length===n.length)gana('suma',s.e<2?3:s.e<4?2:1,'¡Tablero vacío!');draw();
+}
+const A={
+palabra:{
+  ok(){const s=S.palabra,w=G.palabra,g=w[0]+buf;if(g.length<5)return say('Faltan letras.');if(!cinco.has(g))return say(U(g)+' no está en el diccionario.');if(s.l.includes(g))return say('Esa ya la has probado.');
+    s.l.push(g);buf='';save();const n=s.l.length;
+    if(g===w)gana('palabra',Math.max(1,(n<5?3:2)-(s.h.length?1:0)),'¡'+U(w)+'! La has acertado.');else if(n===6)gana('palabra',1,'La palabra era '+U(w)+'.');draw()},
+  hint(){const s=S.palabra,w=G.palabra,i=[1,2,3,4].find(j=>!s.h.includes(j)&&!s.l.some(g=>g[j]===w[j]));if(i===undefined)return say('Ya tienes todas las letras.');s.h.push(i);save();say(`La letra ${i+1} es la ${U(w[i])}.`);draw()}},
+grupos:{
+  ok(){const s=S.grupos,g=G.grupos.g,m=g.map(x=>x.w.filter(w=>pick.includes(w)).length),i=m.indexOf(4);if(pick.length<4)return;
+    if(i>=0){s.ok.push(i);pick=[];say('¡Eso es! '+g[i].t+'.');if(s.ok.length===2)s.ok.push([0,1,2].find(x=>!s.ok.includes(x)));save();if(s.ok.length===3)gana('grupos',s.e<2?3:s.e<4?2:1,'¡Los tres grupos!')}
+    else{s.e++;save();say(Math.max(...m)===3?'¡Casi! Hay tres que van juntas.':'No van juntas. Prueba otra vez.')}draw()},
+  hint(){const s=S.grupos,i=[0,1,2].find(x=>!s.ok.includes(x));s.e++;save();pick=G.grupos.g[i].w.slice(0,2);draw();say(`Estas dos van juntas: ${G.grupos.g[i].t.toLowerCase()}.`)}},
+suma:{hint(){const s=S.suma,{t,n}=G.suma,l=n.map((_,i)=>i).filter(i=>!s.q.includes(i)),a=sel??l[0],b=l.find(i=>i!==a&&n[i]===t-n[a]);
+    s.e++;sel=null;save();draw();[a,b].forEach(i=>$('area').querySelector(`[data-i="${i}"]`).classList.add('tip'));say(`${n[a]} y ${n[b]} suman ${t}.`)}},
+crucigrama:{
+  mover(d){const{ws}=G.crucigrama,w=ws[(ws.indexOf(pal())+d+ws.length)%ws.length];dir=w.v;sel=w.cel.find(i=>S.crucigrama.b[i]!==G.crucigrama.sol[i])??w.cel[0];say('');draw()},
+  ant(){this.mover(-1)},sig(){this.mover(1)},
+  hint(){const c=S.crucigrama,s=G.crucigrama.sol;if(c.b[sel]===s[sel]){const i=pal().cel.find(i=>c.b[i]!==s[i]);if(i===undefined)return say('Esta palabra ya está. Pasa a otra.');sel=i}c.h++;letra(s[sel])}}};
+const cinco=new Set(CINCO.split(' ').concat(Motor.P5));
+$('box').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!cur)return;const d=b.dataset;
+  if(d.l)return letra(d.l);if(d.a)return A[cur][d.a]();
+  if(pt(cur))return;
+  if(d.w){pick=pick.includes(d.w)?pick.filter(x=>x!==d.w):pick.length<4?[...pick,d.w]:pick;say(pick.length===4?'':`${pick.length} de 4`);return draw()}
+  if(d.i){const i=+d.i;if(cur==='suma')return par(i);{if(i===sel&&G.crucigrama.ws.filter(x=>x.cel.includes(i)).length>1)dir=1-pal().v;sel=i;dir=pal().v}say('');return draw()}
+});
+document.addEventListener('keydown',e=>{
+  if(!cur||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();
+  if(/^[a-zñ]$/.test(k))letra(k);else if(k==='backspace')letra('<');
+  else if(k==='enter'&&cur==='palabra'&&e.target.tagName!=='BUTTON')A.palabra.ok();
+});
+function go(k){if((location.hash.slice(1)||'')!==k)location.hash=k;else ruta()}
+function ruta(){
+  const j=J.find(x=>x[0]===location.hash.slice(1));cur=j&&yo?j[0]:null;$('quien').hidden=true;if(!yo)return elige();
+  sel=null;pick=[];buf='';$('hub').hidden=!!cur;$('play').hidden=!cur;document.querySelector('.az').style.display=cur?'none':'';
+  if(cur){$('nm').textContent=j[1];$('how').textContent=j[4];say('');draw()}else{hub();sinc()}
+  scrollTo(0,0);
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.g');if(b)go(b.dataset.k)});
+$('back').onclick=()=>go('');
+$('yo').onclick=elige;
+$('quien').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;yo=b.dataset.q;store.set('ratito2:yo',yo);load(day);location.hash?go(''):ruta()});
+$('prev').onclick=()=>{load(day===today?antes(today,1):today);hub();scrollTo(0,0)};
+addEventListener('hashchange',ruta);
+document.addEventListener('visibilitychange',()=>{const t=madrid(new Date());if(document.hidden)return;if(t!==today){today=t;load(t);go('')}else if(!cur)sinc()});
+const start=d=>{if(d?.mem)Object.assign(mem,d.mem);today=madrid(new Date());yo=store.get('ratito2:yo')||null;R=store.get('ratito2:marcador')||{};
+  casa=(new URLSearchParams(location.search).get('casa')||store.get('ratito2:casa')||'').replace(/[^a-z0-9-]/g,'');if(casa)store.set('ratito2:casa',casa);
+  load(d?.day===antes(today,1)?d.day:today);ruta()};
+window.claude?.hot?.snapshot?.(()=>({mem,day}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
