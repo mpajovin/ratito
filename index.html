@@ -40,16 +40,18 @@ a.b,#copy{display:grid;place-items:center;text-align:center;line-height:1.15;fon
 #marca .st{color:light-dark(#b07800,#ffc928);font-size:20px}#marca .tt td{font-weight:700;font-size:24px}#marca .tt td:first-child{font-size:18px}#marca .gana{background:var(--sun);color:#0c2350;border-radius:10px}
 .vs{background:var(--sun);color:#0c2350;border-radius:12px;padding:10px;text-align:center;font-weight:700;font-size:20px;margin-top:10px}
 .cu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin:10px 0 14px;line-height:1.15;font-size:17px}.cu b{display:block;font-size:34px}
-#prev{margin-top:22px;background:none;color:#fff;border:2px solid #ffffff80;width:100%}
+#otros{margin-top:22px;border:2px solid #ffffff80;border-radius:14px}#otros summary{min-height:54px;display:grid;place-items:center;font-weight:700;cursor:pointer;list-style:none}#otros summary::-webkit-details-marker{display:none}
+#otros p{padding:0 14px 12px;font-size:17px;line-height:1.3}#dias{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0 10px 12px}#dias button{padding:8px 2px;line-height:1.15;font-size:17px}#dias small{display:block;font-weight:400;font-size:15px;color:var(--soft)}#dias .hoy{background:var(--sun);color:#0c2350}#dias .hoy small{color:#0c2350}
+#pas{grid-column:1/-1;background:var(--sun);color:#0c2350;border-radius:14px;padding:12px;font-size:17px;line-height:1.3}#pas button{background:#0c2350;color:#fff;width:100%;margin-top:10px}
 </style>
 <svg class="az" aria-hidden="true"><defs><pattern id="z" width="44" height="44" patternUnits="userSpaceOnUse"><path fill="#fff" d="M0 0h44v44H0z"/><path fill="#1d4fa0" d="M22 3q6 12 19 19-13 7-19 19Q16 29 3 22 16 15 22 3z"/><circle cx="22" cy="22" r="6" fill="#ffc928"/><g fill="#3f86dd"><circle r="9"/><circle cx="44" r="9"/><circle cy="44" r="9"/><circle cx="44" cy="44" r="9"/></g><path d="M0 0h44v44H0z" fill="none" stroke="#0c2350" stroke-opacity=".35"/></pattern></defs><rect width="100%" height="44" fill="url(#z)"/></svg>
 <div class="w" id="quien" hidden><h1>El ratito</h1><p>¿Quién va a jugar?</p><div class="two" id="car"></div><button class="inv" data-q="tu">Solo quiero probarlo</button></div>
 <div class="w" id="hub">
-<header><h1>El ratito</h1><p id="tot"></p><p id="date"></p><button id="yo"></button></header>
+<header><h1>El ratito</h1><p id="tot"></p><p id="date"></p><button id="yo"></button><div id="pas" hidden><span id="pt"></span><button id="hoy">Volver a los de hoy</button></div></header>
 <div id="list"></div>
 <div id="share"></div>
 <section id="marca"></section>
-<button id="prev"></button>
+<details id="otros"><summary>Jugar otros días</summary><p>Los de hoy y ayer cuentan para el marcador. Los demás son para pasar el rato.</p><div id="dias"></div></details>
 </div>
 <style>
 #play>header{display:flex;align-items:center;gap:12px;padding:8px 0 6px}#back{padding:0 16px;font-size:18px}#play h2{font-size:27px;flex:1}
@@ -136,6 +138,7 @@ async function sinc(){
   trae=false;if(yo&&!cur)marca();
 }
 // Un día cuenta si juegan al menos dos. El de hoy se cierra cuando terminan los cuatro, o al cambiar de día.
+const cuenta=d=>d>=antes(today,1);
 const juegan=d=>P.filter(q=>tot(d,q)),vale=d=>juegan(d).length>1,cerrado=d=>vale(d)&&(d!==today||P.every(q=>todos(d,q)));
 const primeros=d=>{const m=Math.max(...P.map(q=>tot(d,q)));return P.filter(q=>m&&tot(d,q)===m)};
 const lista=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' y '+l.at(-1);
@@ -143,8 +146,9 @@ function marca(){
   const visto=yo==='tu'||J.every(j=>pt(j[0])),cab=`<thead><tr><th></th>${P.map(q=>`<th${q===yo?' class="yo"':''}>${cara(q)}${NOM[q]}</th>`).join('')}</tr></thead>`;
   const f=(k,q)=>{const n=de(day,q)[k];return!n?'–':yo!=='tu'&&q!==yo&&!pt(k)?'<span class="ya">hecho</span>':`<span class="st" aria-label="${n} de 3 estrellas">${n}★</span>`};
   const v=vale(day),p=primeros(day);
-  let h=`<h2>Marcador ${day===today?'de hoy':'de ayer'}</h2>${visto?'':'<p>Lo de los demás se ve cuando terminas cada juego.</p>'}<table>${cab}<tbody>${J.map(([k,n])=>`<tr><td>${n}</td>${P.map(q=>`<td>${f(k,q)}</td>`).join('')}</tr>`).join('')}<tr class="tt"><td>Total</td>${P.map(q=>`<td${visto&&v&&p.includes(q)?' class="gana"':''}>${!tot(day,q)?'–':visto||q===yo?tot(day,q):'?'}</td>`).join('')}</tr></tbody></table>`;
-  if(visto&&v)h+=`<p class="vs">${p.length>1?(cerrado(day)?'Empate: ':'De momento empatan ')+lista(p.map(q=>NOM[q])):(cerrado(day)?day===today?'Hoy gana ':'Ganó ':'De momento gana ')+NOM[p[0]]}</p>`;
+  const hay=cuenta(day)||juegan(day).length;
+  let h=!hay?'':`<h2>Marcador ${day===today?'de hoy':day===antes(today,1)?'de ayer':'del '+nice(day,{day:'numeric',month:'long'})}</h2>${visto?'':'<p>Lo de los demás se ve cuando terminas cada juego.</p>'}<table>${cab}<tbody>${J.map(([k,n])=>`<tr><td>${n}</td>${P.map(q=>`<td>${f(k,q)}</td>`).join('')}</tr>`).join('')}<tr class="tt"><td>Total</td>${P.map(q=>`<td${visto&&v&&p.includes(q)?' class="gana"':''}>${!tot(day,q)?'–':visto||q===yo?tot(day,q):'?'}</td>`).join('')}</tr></tbody></table>`;
+  if(!hay);else if(visto&&v)h+=`<p class="vs">${p.length>1?(cerrado(day)?'Empate: ':'De momento empatan ')+lista(p.map(q=>NOM[q])):(cerrado(day)?day===today?'Hoy gana ':'Ganó ':'De momento gana ')+NOM[p[0]]}</p>`;
   else if(visto&&yo!=='tu')h+='<p class="vs">Falta que juegue alguien más</p>';
   const ds=Object.keys(R).filter(d=>cerrado(d)&&(d!==today||visto)).sort().reverse();
   if(ds.length){
@@ -152,7 +156,7 @@ function marca(){
     h+=`<h2 style="margin-top:22px">Días ganados</h2><p>Si hay empate, cuenta para todos los empatados.</p><div class="cu">${P.map(q=>`<span><b>${ds.filter(d=>primeros(d).includes(q)).length}</b>${NOM[q]}</span>`).join('')}</div>${n>1?`<p class="vs">Lleváis ${n} días seguidos jugando en familia</p>`:''}<h2 style="margin-top:22px">Últimos días</h2><table>${cab}<tbody>${ds.slice(0,7).map(d=>`<tr><td>${d===today?'Hoy':nice(d,{weekday:'short',day:'numeric'})}</td>${P.map(q=>`<td${primeros(d).includes(q)?' class="gana"':''}>${tot(d,q)||'–'}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
   if(aviso)h+=`<p style="font-size:16px;margin-top:8px">${aviso}</p>`;
-  $('marca').innerHTML=h;
+  $('marca').innerHTML=h;$('marca').hidden=!h;
 }
 function elige(){$('quien').hidden=false;$('hub').hidden=$('play').hidden=true;$('car').innerHTML=P.map(q=>`<button data-q="${q}">${cara(q)}${NOM[q]}</button>`).join('');scrollTo(0,0)}
 function hub(){
@@ -163,14 +167,15 @@ function hub(){
   $('share').innerHTML='';
   if(J.every(j=>pt(j[0]))){
     const t=`El ratito, ${nice(day,{day:'numeric',month:'long'})}\n${NOM[yo]?NOM[yo]+': ':''}${total()} de 12 estrellas\n`+J.map(j=>est(pt(j[0]))+' '+j[1]).join('\n');
-    $('share').innerHTML=`<p>¡Todo hecho! Mañana hay cuatro juegos nuevos.</p><div class="two"><a class="b pr" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">Enviar por WhatsApp</a><button id="copy">Copiar</button></div>`;
+    $('share').innerHTML=`<p>¡Todo hecho! ${day===today?'Mañana hay cuatro juegos nuevos.':''}</p><div class="two"><a class="b pr" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">Enviar por WhatsApp</a><button id="copy">Copiar</button></div>`;
     $('copy').onclick=async e=>{try{await navigator.clipboard.writeText(t);e.target.textContent='Copiado'}catch{e.target.textContent='No se pudo'}};
   }
   marca();
-  $('prev').textContent=day===today?'Jugar los de ayer':'Volver a los de hoy';
+  $('pas').hidden=day===today;$('pt').textContent=day===today?'':`Estás en los juegos de ${day===antes(today,1)?'ayer. Todavía cuentan para el marcador.':'otro día. No cuentan para el marcador.'}`;
+  $('dias').innerHTML=Array.from({length:32},(_,i)=>{const d=antes(today,i),x=d===day?S:store.get('ratito2:'+yo+':'+d),n=x?J.reduce((a,j)=>a+(x[j[0]]?.st||0),0):0;return`<button data-d="${d}" class="${d===day?'hoy':''}">${i?nice(d,{weekday:'short',day:'numeric'}):'Hoy'}<small>${n?n+' ★':nice(d,{month:'short'})}</small></button>`}).join('');
 }
 function gana(k,st,t){
-  S[k].st=st;save();if(NOM[yo]){pon(day,yo,k,st);if(red()){store.set('ratito2:pend',[...(store.get('ratito2:pend')||[]),[day,yo,k]]);sinc()}}say(t);fin();$('done').scrollIntoView({block:'nearest',behavior:'smooth'});
+  S[k].st=st;save();if(NOM[yo]&&cuenta(day)){pon(day,yo,k,st);if(red()){store.set('ratito2:pend',[...(store.get('ratito2:pend')||[]),[day,yo,k]]);sinc()}}say(t);fin();$('done').scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 function fin(){
   const st=pt(cur);$('done').hidden=!st;if(!st)return;
@@ -287,7 +292,9 @@ $('list').addEventListener('click',e=>{const b=e.target.closest('.g');if(b)go(b.
 $('back').onclick=()=>go('');
 $('yo').onclick=elige;
 $('quien').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;yo=b.dataset.q;store.set('ratito2:yo',yo);load(day);location.hash?go(''):ruta()});
-$('prev').onclick=()=>{load(day===today?antes(today,1):today);hub();scrollTo(0,0)};
+const irA=d=>{load(d);$('otros').open=false;hub();scrollTo(0,0)};
+$('hoy').onclick=()=>irA(today);
+$('dias').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)irA(b.dataset.d)});
 addEventListener('hashchange',ruta);
 document.addEventListener('visibilitychange',()=>{const t=madrid(new Date());if(document.hidden)return;if(t!==today){today=t;load(t);go('')}else if(!cur)sinc()});
 const start=d=>{if(d?.mem)Object.assign(mem,d.mem);today=madrid(new Date());yo=store.get('ratito2:yo')||null;R=store.get('ratito2:marcador')||{};
