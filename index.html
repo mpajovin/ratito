@@ -102,7 +102,9 @@ const J=[
  ['suma','Suma y vacía','Junta números y que sobren pocos.','<path fill="#1d4fa0" d="M0 0h66v66H0z"/><rect x="5" y="7" width="26" height="26" rx="5" fill="#fff"/><rect x="35" y="7" width="26" height="26" rx="5" fill="#fff"/><rect x="13" y="38" width="40" height="22" rx="5" fill="#ffc928"/>'+tx(18,28,7,'#0c2350')+tx(48,28,5,'#0c2350')+tx(33,56,12,'#0c2350',19),'Toca dos, tres o más números que sumen el del día. Cuantos menos te sobren al final, más estrellas.'],
  ['crucigrama','Crucigrama','Siete palabras fáciles.','<path fill="#0c2350" d="M0 0h66v66H0z"/><path fill="#fff" d="M23 4h19v19H23zM4 24h18v18H4zM23 24h19v18H23zM43 24h19v18H43zM23 43h19v19H23z"/>'+tx(32.500,20,'M','#1d4fa0',17)+tx(13,39,'P','#1d4fa0',17)+tx(32.500,39,'A','#1d4fa0',17)+tx(52.500,39,'N','#1d4fa0',17)+tx(32.500,59,'R','#1d4fa0',17),'Toca una casilla y escribe. Cada palabra se pone verde cuando está bien.']];
 let day,today,S,G,yo=null,R={},casa='',cur=null,sel=null,dir=0,pick=[],buf='';
-const est=n=>'★'.repeat(n)+'☆'.repeat(3-n),pt=k=>S[k].st||0,total=()=>J.reduce((a,j)=>a+pt(j[0]),0);
+const est=n=>'★'.repeat(n)+'☆'.repeat(3-n),pt=k=>S[k].st||0;
+// pt: estrellas de la partida de este navegador. ofi: las que valen, las del marcador (el primer resultado, se jugara donde se jugara).
+const ofi=k=>(yo!=='tu'&&R[day]?.[yo]?.[k])||pt(k),total=()=>J.reduce((a,j)=>a+ofi(j[0]),0);
 const save=()=>store.set('ratito2:'+yo+':'+day,S),say=t=>$('msg').textContent=t||'';
 function load(d){
   day=d;S=Object.assign({palabra:{l:[],h:[]},grupos:{ok:[],e:0},suma:{e:0},crucigrama:{b:null,h:0}},store.get('ratito2:'+yo+':'+d));
@@ -136,7 +138,7 @@ async function sinc(){
     for(const d in v)for(const q of P)for(const k of ids()){const n=v[d]?.[q]?.[k];if(n>=1&&n<=3&&!pend.includes([d,q,k].join()))((R[d]??={})[q]??={})[k]=n}
     store.set('ratito2:marcador',R);aviso='';
   }catch{aviso='Sin conexión: el marcador puede no estar al día.'}
-  trae=false;if(yo&&!cur)marca();
+  trae=false;if(yo&&!cur)hub();
 }
 // Un día cuenta si juegan al menos dos. El de hoy se cierra cuando terminan los cuatro, o al cambiar de día.
 const cuenta=d=>d>=antes(today,1);
@@ -144,8 +146,8 @@ const juegan=d=>P.filter(q=>tot(d,q)),vale=d=>juegan(d).length>1,cerrado=d=>vale
 const primeros=d=>{const m=Math.max(...P.map(q=>tot(d,q)));return P.filter(q=>m&&tot(d,q)===m)};
 const lista=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' y '+l.at(-1);
 function marca(){
-  const visto=yo==='tu'||J.every(j=>pt(j[0])),cab=`<thead><tr><th></th>${P.map(q=>`<th${q===yo?' class="yo"':''}>${cara(q)}${NOM[q]}</th>`).join('')}</tr></thead>`;
-  const f=(k,q)=>{const n=de(day,q)[k];return!n?'–':yo!=='tu'&&q!==yo&&!pt(k)?'<span class="ya">hecho</span>':`<span class="st" aria-label="${n} de 3 estrellas">${n}★</span>`};
+  const visto=yo==='tu'||J.every(j=>ofi(j[0])),cab=`<thead><tr><th></th>${P.map(q=>`<th${q===yo?' class="yo"':''}>${cara(q)}${NOM[q]}</th>`).join('')}</tr></thead>`;
+  const f=(k,q)=>{const n=de(day,q)[k];return!n?'–':yo!=='tu'&&q!==yo&&!ofi(k)?'<span class="ya">hecho</span>':`<span class="st" aria-label="${n} de 3 estrellas">${n}★</span>`};
   const v=vale(day),p=primeros(day);
   const hay=cuenta(day)||juegan(day).length;
   let h=!hay?'':`<h2>Marcador ${day===today?'de hoy':day===antes(today,1)?'de ayer':'del '+nice(day,{day:'numeric',month:'long'})}</h2>${visto?'':'<p>Lo de los demás se ve cuando terminas cada juego.</p>'}<table>${cab}<tbody>${J.map(([k,n])=>`<tr><td>${n}</td>${P.map(q=>`<td>${f(k,q)}</td>`).join('')}</tr>`).join('')}<tr class="tt"><td>Total</td>${P.map(q=>`<td${visto&&v&&p.includes(q)?' class="gana"':''}>${!tot(day,q)?'–':visto||q===yo?tot(day,q):'?'}</td>`).join('')}</tr></tbody></table>`;
@@ -164,24 +166,24 @@ function hub(){
   const c=nice(day,{weekday:'long',day:'numeric',month:'long'});$('date').textContent=U(c[0])+c.slice(1);
   $('tot').innerHTML=`<b>${total()}</b> de 12<br>estrellas`;
   $('yo').innerHTML=cara(yo)+`<span>${NOM[yo]||'De prueba'}<br><small>Cambiar</small></span>`;
-  $('list').innerHTML=J.map(([k,n,d,s])=>`<button class="g" data-k="${k}"><svg viewBox="0 0 66 66" aria-hidden="true">${s}</svg><span><span class="nm">${n}</span>${d}</span>${pt(k)?`<span class="st" aria-label="${pt(k)} de 3 estrellas">${est(pt(k))}</span>`:'<span class="go">Jugar</span>'}</button>`).join('');
+  $('list').innerHTML=J.map(([k,n,d,s])=>`<button class="g" data-k="${k}"><svg viewBox="0 0 66 66" aria-hidden="true">${s}</svg><span><span class="nm">${n}</span>${d}</span>${ofi(k)?`<span class="st" aria-label="${ofi(k)} de 3 estrellas">${est(ofi(k))}</span>`:'<span class="go">Jugar</span>'}</button>`).join('');
   $('share').innerHTML='';
-  if(J.every(j=>pt(j[0]))){
-    const t=`El ratito, ${nice(day,{day:'numeric',month:'long'})}\n${NOM[yo]?NOM[yo]+': ':''}${total()} de 12 estrellas\n`+J.map(j=>est(pt(j[0]))+' '+j[1]).join('\n');
+  if(J.every(j=>ofi(j[0]))){
+    const t=`El ratito, ${nice(day,{day:'numeric',month:'long'})}\n${NOM[yo]?NOM[yo]+': ':''}${total()} de 12 estrellas\n`+J.map(j=>est(ofi(j[0]))+' '+j[1]).join('\n');
     $('share').innerHTML=`<p>¡Todo hecho! ${day===today?'Mañana hay cuatro juegos nuevos.':''}</p><div class="two"><a class="b pr" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">Enviar por WhatsApp</a><button id="copy">Copiar</button></div>`;
     $('copy').onclick=async e=>{try{await navigator.clipboard.writeText(t);e.target.textContent='Copiado'}catch{e.target.textContent='No se pudo'}};
   }
   marca();
   $('pas').hidden=day===today;$('pt').textContent=day===today?'':`Estás en los juegos de ${day===antes(today,1)?'ayer. Todavía cuentan para el marcador.':'otro día. No cuentan para el marcador.'}`;
-  $('dias').innerHTML=Array.from({length:32},(_,i)=>{const d=antes(today,i),x=d===day?S:store.get('ratito2:'+yo+':'+d),n=x?J.reduce((a,j)=>a+(x[j[0]]?.st||0),0):0;return`<button data-d="${d}" class="${d===day?'hoy':''}">${i?nice(d,{weekday:'short',day:'numeric'}):'Hoy'}<small>${n?n+' ★':nice(d,{month:'short'})}</small></button>`}).join('');
+  $('dias').innerHTML=Array.from({length:32},(_,i)=>{const d=antes(today,i),x=d===day?S:store.get('ratito2:'+yo+':'+d),n=J.reduce((a,j)=>a+((yo!=='tu'&&R[d]?.[yo]?.[j[0]])||x?.[j[0]]?.st||0),0);return`<button data-d="${d}" class="${d===day?'hoy':''}">${i?nice(d,{weekday:'short',day:'numeric'}):'Hoy'}<small>${n?n+' ★':nice(d,{month:'short'})}</small></button>`}).join('');
 }
 function gana(k,st,t){
   S[k].st=st;save();if(NOM[yo]&&cuenta(day)){pon(day,yo,k,st);if(red()){store.set('ratito2:pend',[...(store.get('ratito2:pend')||[]),[day,yo,k]]);sinc()}}say(t);fin();$('done').scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 function fin(){
   const st=pt(cur);$('done').hidden=!st;if(!st)return;
-  const nx=J.find(j=>!pt(j[0]));
-  $('done').innerHTML=`<b aria-label="${st} de 3 estrellas">${est(st)}</b><p>${st===3?'¡Perfecto!':st===2?'¡Muy bien!':'¡Hecho!'}</p><button id="nx">${nx?'Siguiente: '+nx[1]:'Ver el resultado'}</button>`;
+  const nx=J.find(j=>!ofi(j[0])),v=ofi(cur);
+  $('done').innerHTML=`<b aria-label="${st} de 3 estrellas">${est(st)}</b><p>${st===3?'¡Perfecto!':st===2?'¡Muy bien!':'¡Hecho!'}${v!==st?` Para el marcador vale tu primer resultado: ${est(v)}`:''}</p><button id="nx">${nx?'Siguiente: '+nx[1]:'Ver el resultado'}</button>`;
   $('nx').onclick=()=>go(nx?nx[0]:'');
 }
 const teclas=c=>`<div class="kb">${['qwertyuiop','asdfghjklñ','zxcvbnm'].map((r,i)=>`<div>${[...r].map(l=>`<button data-l="${l}" class="${c?.[l]||''}">${U(l)}</button>`).join('')}${i===2?'<button class="del" data-l="<">Borrar</button>':''}</div>`).join('')}</div>`;
@@ -293,7 +295,7 @@ function go(k){if((location.hash.slice(1)||'')!==k)location.hash=k;else ruta()}
 function ruta(){
   const j=J.find(x=>x[0]===location.hash.slice(1));cur=j&&yo?j[0]:null;$('quien').hidden=true;if(!yo)return elige();
   sel=null;pick=[];buf='';luz=null;clearTimeout(luzT);$('hub').hidden=!!cur;$('play').hidden=!cur;document.querySelector('.az').style.display=cur?'none':'';
-  if(cur){$('nm').textContent=j[1];$('how').textContent=j[4];say('');draw()}else{hub();sinc()}
+  if(cur){$('nm').textContent=j[1];$('how').textContent=!pt(cur)&&ofi(cur)?`Ya lo hiciste en otro sitio y sacaste ${est(ofi(cur))}. Puedes repetirlo, pero no cambia el marcador.`:j[4];say('');draw()}else{hub();sinc()}
   scrollTo(0,0);
 }
 $('list').addEventListener('click',e=>{const b=e.target.closest('.g');if(b)go(b.dataset.k)});
