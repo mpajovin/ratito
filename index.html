@@ -70,7 +70,7 @@ a.b,#copy{display:grid;place-items:center;text-align:center;line-height:1.15;fon
 .ok{border-radius:14px;padding:10px;text-align:center;margin-bottom:8px;font-size:18px;line-height:1.25;color:#0c2350}.ok b{display:block;font-size:20px}
 /* suma */
 .su{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:380px;margin:auto}
-.su button{aspect-ratio:1;min-height:0;padding:0;font-size:34px;background:var(--cell)}.su .on{background:var(--on);color:var(--ont)}.su .tip{box-shadow:0 0 0 5px var(--sun)}
+.su button{aspect-ratio:1;min-height:0;padding:0;font-size:34px;background:var(--cell)}.su .on{background:var(--sun);color:#0c2350;box-shadow:inset 0 0 0 4px #0c2350}.su .tip{box-shadow:0 0 0 5px var(--sun)}
 .su span{aspect-ratio:1;border-radius:14px;border:2px dashed light-dark(#c3d0ea,#36559a)}
 .obj{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:21px;margin-bottom:12px}.obj b{background:var(--sun);color:#0c2350;border-radius:12px;padding:2px 16px;font-size:38px;line-height:1.25}
 /* crucigrama */
@@ -96,15 +96,16 @@ const T='<path fill="#fff" d="M0 0h66v66H0z"/>',tx=(x,y,t,f,s=22)=>`<text x="${x
 const J=[
  ['palabra','La palabra','Adivina una palabra de cinco letras.',T+'<path fill="#1d4fa0" d="M5 18h27v30H5z"/><path fill="#ffc928" d="M34 18h27v30H34z"/>'+tx(18.500,41,'A','#fff')+tx(47.500,41,'Z','#0c2350'),'Adivina la palabra del día. Tienes seis intentos. Los colores te dicen cómo vas.'],
  ['grupos','Los tres grupos','Junta las palabras de cuatro en cuatro.','<path fill="#ffc928" d="M0 0h66v22H0z"/><path fill="#fff" d="M0 22h66v22H0z"/><path fill="#3f86dd" d="M0 44h66v22H0z"/><g fill="#0c2350">'+[11,33,55].map(y=>[12,26,40,54].map(x=>`<circle cx="${x}" cy="${y}" r="4.500"/>`).join('')).join('')+'</g>','Hay tres grupos de cuatro palabras. Toca las cuatro que van juntas y pulsa Comprobar.'],
- ['suma','Suma y vacía','Junta números de dos en dos.','<path fill="#1d4fa0" d="M0 0h66v66H0z"/><rect x="5" y="7" width="26" height="26" rx="5" fill="#fff"/><rect x="35" y="7" width="26" height="26" rx="5" fill="#fff"/><rect x="13" y="38" width="40" height="22" rx="5" fill="#ffc928"/>'+tx(18,28,7,'#0c2350')+tx(48,28,5,'#0c2350')+tx(33,56,12,'#0c2350',19),'Toca dos números que sumen el del día. Desaparecen. Vacía el tablero.'],
+ ['suma','Suma y vacía','Junta números y no dejes ninguno.','<path fill="#1d4fa0" d="M0 0h66v66H0z"/><rect x="5" y="7" width="26" height="26" rx="5" fill="#fff"/><rect x="35" y="7" width="26" height="26" rx="5" fill="#fff"/><rect x="13" y="38" width="40" height="22" rx="5" fill="#ffc928"/>'+tx(18,28,7,'#0c2350')+tx(48,28,5,'#0c2350')+tx(33,56,12,'#0c2350',19),'Toca dos, tres o más números que sumen el del día. Hay que gastarlos todos, así que piensa bien cuáles juntas.'],
  ['crucigrama','Crucigrama','Siete palabras fáciles.','<path fill="#0c2350" d="M0 0h66v66H0z"/><path fill="#fff" d="M23 4h19v19H23zM4 24h18v18H4zM23 24h19v18H23zM43 24h19v18H43zM23 43h19v19H23z"/>'+tx(32.500,20,'M','#1d4fa0',17)+tx(13,39,'P','#1d4fa0',17)+tx(32.500,39,'A','#1d4fa0',17)+tx(52.500,39,'N','#1d4fa0',17)+tx(32.500,59,'R','#1d4fa0',17),'Toca una casilla y escribe. Cada palabra se pone verde cuando está bien.']];
 let day,today,S,G,yo=null,R={},casa='',cur=null,sel=null,dir=0,pick=[],buf='';
 const est=n=>'★'.repeat(n)+'☆'.repeat(3-n),pt=k=>S[k].st||0,total=()=>J.reduce((a,j)=>a+pt(j[0]),0);
 const save=()=>store.set('ratito2:'+yo+':'+day,S),say=t=>$('msg').textContent=t||'';
 function load(d){
-  day=d;S=Object.assign({palabra:{l:[],h:[]},grupos:{ok:[],e:0},suma:{q:[],e:0},crucigrama:{b:null,h:0}},store.get('ratito2:'+yo+':'+d));
+  day=d;S=Object.assign({palabra:{l:[],h:[]},grupos:{ok:[],e:0},suma:{e:0},crucigrama:{b:null,h:0}},store.get('ratito2:'+yo+':'+d));
   G={palabra:Motor.palabra(d),grupos:Motor.grupos(d),suma:Motor.suma(d),crucigrama:Motor.cruci(d)};
   S.crucigrama.b??=G.crucigrama.sol.map(()=>'');
+  if(!S.suma.m&&!S.suma.st)S.suma={m:[],e:0};
 }
 // --- Jugadores y marcador. R[fecha][persona][juego] = estrellas
 const NOM={mama:'Mamá',papa:'Papá',hijo:'Hijo',hija:'Hija'},P=Object.keys(NOM);
@@ -199,9 +200,10 @@ grupos(){
   $('pad').innerHTML=s.st?'':`<div class="acts"><button data-a="hint">Pista</button><button data-a="ok" class="pr"${pick.length===4?'':' disabled'}>Comprobar</button></div>`;
 },
 suma(){
-  const s=S.suma,{t,n}=G.suma;
-  $('area').innerHTML=`<p class="obj">Dos que sumen <b>${t}</b></p><div class="su">${n.map((v,i)=>s.q.includes(i)?'<span></span>':`<button data-i="${i}" class="${i===sel?'on':''}" aria-pressed="${i===sel}">${v}</button>`).join('')}</div>`;
-  $('pad').innerHTML=s.st?'':'<div class="acts"><button data-a="hint">Pista</button></div>';
+  const s=S.suma,{t,n}=G.suma,f=fuera(),v=pick.reduce((a,i)=>a+n[i],0);
+  $('area').innerHTML=`<p class="obj">Hay que sumar <b>${t}</b></p><div class="su">${n.map((v,i)=>f.includes(i)?'<span></span>':`<button data-i="${i}" class="${pick.includes(i)?'on':''}" aria-pressed="${pick.includes(i)}">${v}</button>`).join('')}</div>`;
+  if(pick.length)say(`${pick.map(i=>n[i]).join(' + ')}${pick.length>1?' = '+v:''}. Faltan ${t-v}.`);
+  $('pad').innerHTML=s.st?'':`<div class="acts"><button data-a="atras"${s.m.length||pick.length?'':' disabled'}>Deshacer</button><button data-a="hint">Pista</button></div>`;
 },
 crucigrama(){
   const s=S.crucigrama,{al,an,ws,sol}=G.crucigrama,b=s.b;
@@ -227,12 +229,17 @@ function letra(l){
   if(!pt(cur)&&w.cel.every(i=>b[i])&&!w.cel.every(i=>b[i]===sol[i]))say('Esa palabra no es. Prueba otra.');
 }
 const cruFin=()=>{const c=S.crucigrama;if(!c.st&&G.crucigrama.sol.every((l,i)=>c.b[i]===l)){sel=null;c.st=c.h<1?3:c.h<4?2:1;draw();gana('crucigrama',c.st,'¡Crucigrama completo!')}};
-function par(i){
+const fuera=()=>{const s=S.suma;return s.st&&!s.m?G.suma.n.map((_,i)=>i):(s.m??=[]).flat()};
+const libres=()=>{const f=fuera();return G.suma.n.map((_,i)=>i).filter(i=>!f.includes(i))};
+function toca(i){
   const s=S.suma,{t,n}=G.suma;
-  if(sel===null||sel===i){sel=sel===i?null:i;say(sel===null?'':`${n[i]} y… ¿cuál más?`);return draw()}
-  const p=sel,a=n[p],b=n[i];sel=null;
-  if(a+b===t){s.q.push(p,i);say(`${a} + ${b} = ${t}`)}else{s.e++;say(`${a} + ${b} son ${a+b}. Buscamos ${t}.`)}
-  save();if(s.q.length===n.length)gana('suma',s.e<2?3:s.e<4?2:1,'¡Tablero vacío!');draw();
+  if(pick.includes(i)){pick=pick.filter(x=>x!==i);say('');return draw()}
+  pick=[...pick,i];const v=pick.reduce((a,x)=>a+n[x],0),c=pick.map(x=>n[x]).join(' + ');
+  if(v<t)return draw();
+  if(v>t){s.e++;pick=[];save();draw();return say(`${c} = ${v}. Te has pasado de ${t}.`)}
+  s.m.push(pick);pick=[];save();const l=libres();
+  if(!l.length)gana('suma',s.e<3?3:s.e<6?2:1,'¡Tablero vacío!');else say(Motor.queda(n,t,l)?`¡Bien! ${c} = ${t}`:'Con los que quedan no se puede sumar. Deshaz y prueba otra combinación.');
+  draw();
 }
 const A={
 palabra:{
@@ -245,8 +252,13 @@ grupos:{
     if(i>=0){s.ok.push(i);pick=[];say('¡Eso es! '+g[i].t+'.');if(s.ok.length===2)s.ok.push([0,1,2].find(x=>!s.ok.includes(x)));save();if(s.ok.length===3)gana('grupos',s.e<2?3:s.e<4?2:1,'¡Los tres grupos!')}
     else{s.e++;save();say(Math.max(...m)===3?'¡Casi! Hay tres que van juntas.':'No van juntas. Prueba otra vez.')}draw()},
   hint(){const s=S.grupos,i=[0,1,2].find(x=>!s.ok.includes(x));s.e++;save();pick=G.grupos.g[i].w.slice(0,2);draw();say(`Estas dos van juntas: ${G.grupos.g[i].t.toLowerCase()}.`)}},
-suma:{hint(){const s=S.suma,{t,n}=G.suma,l=n.map((_,i)=>i).filter(i=>!s.q.includes(i)),a=sel??l[0],b=l.find(i=>i!==a&&n[i]===t-n[a]);
-    s.e++;sel=null;save();draw();[a,b].forEach(i=>$('area').querySelector(`[data-i="${i}"]`).classList.add('tip'));say(`${n[a]} y ${n[b]} suman ${t}.`)}},
+suma:{
+  atras(){const s=S.suma;if(pick.length)pick=[];else if(s.m.length){s.m.pop();s.e++;save()}say('');draw()},
+  hint(){const s=S.suma,{t,n}=G.suma;pick=[];s.e+=2;let k=0;
+    const l=q=>{const f=s.m.slice(0,s.m.length-q).flat();return n.map((_,i)=>i).filter(i=>!f.includes(i))};
+    while(!Motor.reparte(n,t,l(k)))k++;save();draw();
+    if(k)return say(`Por aquí no se puede vaciar. Deshaz ${k===1?'la última suma':'las últimas '+k+' sumas'}.`);
+    const g=Motor.reparte(n,t,l(0))[0];g.forEach(i=>$('area').querySelector(`[data-i="${i}"]`).classList.add('tip'));say(`Prueba con ${g.map(i=>n[i]).join(' + ')}.`)}},
 crucigrama:{
   mover(d){const{ws}=G.crucigrama,w=ws[(ws.indexOf(pal())+d+ws.length)%ws.length];dir=w.v;sel=w.cel.find(i=>S.crucigrama.b[i]!==G.crucigrama.sol[i])??w.cel[0];say('');draw()},
   ant(){this.mover(-1)},sig(){this.mover(1)},
@@ -257,7 +269,7 @@ $('box').addEventListener('click',e=>{
   if(d.l)return letra(d.l);if(d.a)return A[cur][d.a]();
   if(pt(cur))return;
   if(d.w){pick=pick.includes(d.w)?pick.filter(x=>x!==d.w):pick.length<4?[...pick,d.w]:pick;say(pick.length===4?'':`${pick.length} de 4`);return draw()}
-  if(d.i){const i=+d.i;if(cur==='suma')return par(i);{if(i===sel&&G.crucigrama.ws.filter(x=>x.cel.includes(i)).length>1)dir=1-pal().v;sel=i;dir=pal().v}say('');return draw()}
+  if(d.i){const i=+d.i;if(cur==='suma')return toca(i);{if(i===sel&&G.crucigrama.ws.filter(x=>x.cel.includes(i)).length>1)dir=1-pal().v;sel=i;dir=pal().v}say('');return draw()}
 });
 document.addEventListener('keydown',e=>{
   if(!cur||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();

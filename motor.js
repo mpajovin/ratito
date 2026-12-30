@@ -43,11 +43,22 @@ function grupos(d){
   const r=g.map(x=>({t:x.t,w:mezcla(R,x.w.filter(w=>g.every(y=>y===x||!y.w.includes(w)))).slice(0,4)}));
   return{g:r,orden:mezcla(R,r.flatMap(x=>x.w))};
 }
-function suma(d){ // 8 parejas que suman el número del día; como cada número solo casa con uno, nunca se atasca
-  const R=azar('suma:'+d),t=10+R(6),a=mezcla(R,Array.from({length:t>>1},(_,i)=>i+1)),l=[];
-  for(let i=0;i<8;i++){const x=a[i%a.length];l.push(x,t-x)}
+function suma(d){ // 16 números hechos de 4 tríos y 2 parejas que suman lo mismo: siempre se puede vaciar
+  const R=azar('suma2:'+d),t=12+R(6),l=[];
+  for(const k of[3,3,3,3,2,2])for(;;){const a=Array.from({length:k-1},()=>1+R(9)),u=t-a.reduce((x,y)=>x+y,0);if(u>0&&u<10){l.push(...a,u);break}}
   return{t,n:mezcla(R,l)};
 }
+function reparte(n,t,l){ // reparte las fichas l en grupos que sumen t; null si es imposible
+  if(!l.length)return[];
+  const o=[...l].sort((a,b)=>n[b]-n[a]),a=o[0],r=o.slice(1),mal=new Set();
+  const busca=(i,falta,g)=>{
+    if(!falta){const z=reparte(n,t,l.filter(x=>!g.includes(x)));return z&&[g,...z]}
+    let ult=0;for(let k=i;k<r.length;k++){const v=n[r[k]];if(v>falta||v===ult)continue;ult=v;const z=busca(k+1,falta-v,[...g,r[k]]);if(z)return z}
+    return null;
+  };
+  return busca(0,t-n[a],[a]);
+}
+const queda=(n,t,l)=>{const s=new Set([0]);for(const i of l)for(const x of[...s])if(x+n[i]<=t)s.add(x+n[i]);return s.has(t)};
 const N=8;
 // Seis bolsas de palabras que se turnan: una definición tarda al menos seis días en volver.
 const CR=[0,1,2,3,4,5].map(k=>mezcla(azar('bolsas'),[...D.cruci,...E.cruci].map(([w,t])=>[llana(w),t]).filter(([w])=>w.length>2&&w.length<=7)).filter((_,i)=>i%6===k));
@@ -77,6 +88,6 @@ function cruci(d){
     return{al,an,ws,sol};
   }
 }
-return{palabra,grupos,suma,cruci,llana,num,P5:P5B,TEMAS};
+return{palabra,grupos,suma,reparte,queda,cruci,llana,num,P5:P5B,TEMAS};
 })(typeof DATOS==='undefined'?require('./datos.js'):DATOS,typeof DATOS2==='undefined'?require('./datos2.js'):DATOS2);
 if(typeof module!=='undefined')module.exports=Motor;
