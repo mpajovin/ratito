@@ -66,7 +66,7 @@ a.b,#copy{display:grid;place-items:center;text-align:center;line-height:1.15;fon
 .kb button{flex:1 1 0;max-width:52px;min-height:48px;padding:0;border-radius:8px;background:var(--cell);font-size:21px}.kb .del{flex:1.7;max-width:80px;font-size:16px}
 .key{display:grid;grid-template-columns:repeat(3,auto);gap:6px;justify-content:center;margin-bottom:10px;font-size:15px;font-weight:700;text-align:center;line-height:1.1}.key span{padding:7px 9px;border-radius:8px}
 /* grupos */
-.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gr button{background:var(--cell);min-height:68px;padding:2px;font-size:clamp(14px,4.3vw,20px);line-height:1.1}.gr .on{background:var(--on);color:var(--ont)}.gr .tip{box-shadow:0 0 0 4px var(--sun)}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gr button{background:var(--cell);min-height:68px;padding:2px;font-size:clamp(14px,4.3vw,20px);line-height:1.1}.gr .lar{font-size:clamp(13px,3.6vw,18px)}.gr .on{background:var(--sun);color:#0c2350;box-shadow:inset 0 0 0 3px #0c2350}.gr .tip{box-shadow:0 0 0 4px var(--sun)}
 .ok{border-radius:14px;padding:10px;text-align:center;margin-bottom:8px;font-size:18px;line-height:1.25;color:#0c2350}.ok b{display:block;font-size:20px}
 /* suma */
 .su{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:380px;margin:auto}
@@ -84,7 +84,7 @@ a.b,#copy{display:grid;place-items:center;text-align:center;line-height:1.15;fon
 <div id="box"><div id="area"></div><p id="msg" role="status"></p><div id="pad"></div></div>
 <div id="done" hidden></div>
 </div>
-<script src="config.js"></script><script src="datos.js"></script><script src="cinco.js"></script><script src="motor.js"></script>
+<script src="config.js"></script><script src="datos.js"></script><script src="datos2.js"></script><script src="cinco.js"></script><script src="motor.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),U=s=>s.toUpperCase();
@@ -195,7 +195,7 @@ palabra(){
 grupos(){
   const s=S.grupos,g=G.grupos.g,bg=['#ffc928','#a9cbff','#ffb3a6'];
   $('area').innerHTML=s.ok.map(i=>`<div class="ok" style="background:${bg[i]}"><b>${g[i].t}</b>${g[i].w.join(', ')}</div>`).join('')
-    +`<div class="gr">${G.grupos.orden.filter(w=>!s.ok.some(i=>g[i].w.includes(w))).map(w=>`<button data-w="${w}" class="${pick.includes(w)?'on':''}" aria-pressed="${pick.includes(w)}">${w}</button>`).join('')}</div>`;
+    +`<div class="gr">${G.grupos.orden.filter(w=>!s.ok.some(i=>g[i].w.includes(w))).map(w=>`<button data-w="${w}" class="${pick.includes(w)?'on':''}${w.length>9?' lar':''}" aria-pressed="${pick.includes(w)}">${w}</button>`).join('')}</div>`;
   $('pad').innerHTML=s.st?'':`<div class="acts"><button data-a="hint">Pista</button><button data-a="ok" class="pr"${pick.length===4?'':' disabled'}>Comprobar</button></div>`;
 },
 suma(){

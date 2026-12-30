@@ -1,5 +1,5 @@
 // Motor de "El ratito": la fecha decide los cuatro juegos, iguales en todos los dispositivos.
-const Motor=(D=>{
+const Motor=((D,E)=>{
 function azar(t){
   let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);
   return n=>{h=(h+0x6D2B79F5)|0;let x=Math.imul(h^h>>>15,1|h);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)%n};
@@ -10,15 +10,38 @@ const llana=w=>w.toLowerCase().replace(/ñ/g,'\u0001').normalize('NFD').replace(
 // Recorre la lista entera, barajada, antes de repetir nada.
 const turno=(l,n,s)=>mezcla(azar(s+Math.floor(n/l.length)),l)[n%l.length];
 const P5=D.palabras.map(llana).filter(w=>w.length===5);
-const palabra=d=>turno(P5,num(d),'palabra');
-function grupos(d){
-  const R=azar('grupos:'+d);
-  for(;;){
-    const g=mezcla(R,D.grupos).slice(0,3);if(new Set(g.map(x=>x.k)).size<3)continue;
-    const r=g.map(x=>({t:x.t,w:mezcla(R,x.w.filter(w=>g.every(y=>y===x||!y.w.includes(w)))).slice(0,4)}));
-    if(r.some(x=>x.w.length<4))continue;
-    return{g:r,orden:mezcla(R,r.flatMap(x=>x.w))};
+// Desde G0 se usa el contenido ampliado; los días anteriores se quedan como estaban.
+const G0=num('2026-12-31'),nuevo=d=>num(d)>=G0;
+const P5B=[...new Set([...P5,...E.palabras.map(llana).filter(w=>w.length===5)])];
+const P5B2=mezcla(azar('palabra2'),P5B);
+const TEMAS=[...D.grupos.map(g=>({...g,w:[...new Set([...g.w,...(E.mas[g.t]||'').split(' ').filter(Boolean)])]})),...E.grupos];
+const palabra=d=>nuevo(d)?P5B2[(num(d)-G0)%P5B2.length]:turno(P5,num(d),'palabra');
+const VUELTA=Math.floor(TEMAS.length/3),vueltas={};
+const juntos=g=>new Set(g.map(x=>x.k)).size===3&&g.every(x=>x.w.filter(w=>g.every(y=>y===x||!y.w.includes(w))).length>=4);
+function vuelta(c){ // reparte todos los temas en tríos: ninguno se repite dentro de la misma vuelta
+  if(vueltas[c])return vueltas[c];
+  for(let q=0;;q++){
+    const R=azar(`vuelta:${c}:${q}`),l=mezcla(R,TEMAS),t=[];
+    while(t.length<VUELTA){
+      const a=l.pop();let ok=false;
+      for(let i=0;i<l.length&&!ok;i++)for(let j=0;j<i&&!ok;j++)if(juntos([a,l[i],l[j]])){t.push([a,l[i],l[j]]);l.splice(i,1);l.splice(j,1);ok=true}
+      if(!ok)break;
+    }
+    if(t.length<VUELTA)continue;
+    if(c){ // lo más reciente de la vuelta anterior sale lo más tarde posible
+      const p=vuelta(c-1),m=g=>Math.max(...g.map(x=>p.findIndex(h=>h.includes(x)))),o=t.map(g=>[m(g),g]);
+      o.sort((x,y)=>x[0]-y[0]);if(o.some(([k],i)=>i+VUELTA-k<VUELTA*.4))continue;
+      return vueltas[c]=o.map(x=>x[1]);
+    }
+    return vueltas[c]=t;
   }
+}
+function grupos(d){
+  const R=azar('grupos:'+d),n=num(d)-G0;let g;
+  if(n<0)do g=mezcla(R,D.grupos).slice(0,3);while(!juntos(g));
+  else g=vuelta(Math.floor(n/VUELTA))[n%VUELTA];
+  const r=g.map(x=>({t:x.t,w:mezcla(R,x.w.filter(w=>g.every(y=>y===x||!y.w.includes(w)))).slice(0,4)}));
+  return{g:r,orden:mezcla(R,r.flatMap(x=>x.w))};
 }
 function suma(d){ // 8 parejas que suman el número del día; como cada número solo casa con uno, nunca se atasca
   const R=azar('suma:'+d),t=10+R(6),a=mezcla(R,Array.from({length:t>>1},(_,i)=>i+1)),l=[];
@@ -26,8 +49,10 @@ function suma(d){ // 8 parejas que suman el número del día; como cada número 
   return{t,n:mezcla(R,l)};
 }
 const N=8;
+// Seis bolsas de palabras que se turnan: una definición tarda al menos seis días en volver.
+const CR=[0,1,2,3,4,5].map(k=>mezcla(azar('bolsas'),[...D.cruci,...E.cruci].map(([w,t])=>[llana(w),t]).filter(([w])=>w.length>2&&w.length<=7)).filter((_,i)=>i%6===k));
 function cruci(d){
-  const R=azar('cruci:'+d),L=D.cruci.map(([w,t])=>[llana(w),t]).filter(([w])=>w.length<=7);
+  const R=azar('cruci:'+d),L=nuevo(d)?CR[(num(d)-G0)%6]:D.cruci.map(([w,t])=>[llana(w),t]).filter(([w])=>w.length>2&&w.length<=7);
   for(;;){
     const g={},ws=[],k=(r,c)=>r*20+c;let r0=9,r1=9,c0=9,c1=9;
     const poner=(w,r,c,v)=>{[...w[0]].forEach((l,i)=>g[k(r+(v?i:0),c+(v?0:i))]=l);ws.push({w:w[0],t:w[1],r,c,v});
@@ -52,6 +77,6 @@ function cruci(d){
     return{al,an,ws,sol};
   }
 }
-return{palabra,grupos,suma,cruci,llana,num,P5};
-})(typeof DATOS==='undefined'?require('./datos.js'):DATOS);
+return{palabra,grupos,suma,cruci,llana,num,P5:P5B,TEMAS};
+})(typeof DATOS==='undefined'?require('./datos.js'):DATOS,typeof DATOS2==='undefined'?require('./datos2.js'):DATOS2);
 if(typeof module!=='undefined')module.exports=Motor;
