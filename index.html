@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icono.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#1d4fa0,#0b1f45);--pan:light-dark(#fff,#17336a);--ink:light-dark(#0c2350,#f2f6ff);--soft:light-dark(#44577f,#b9c9ec);--cell:light-dark(#e4ecfa,#264785);--sun:#ffc928;--blue:light-dark(#1d4fa0,#5b93ee);--red:light-dark(#c22f1d,#ff9a8a)}
+:root{color-scheme:light dark;--bg:light-dark(#1d4fa0,#0b1f45);--pan:light-dark(#fff,#17336a);--ink:light-dark(#0c2350,#f2f6ff);--soft:light-dark(#44577f,#b9c9ec);--cell:light-dark(#e4ecfa,#264785);--sun:#ffc928;--blue:light-dark(#1d4fa0,#5b93ee);--si:#1e8449;--casi:#ffc928;--no:#6b7488;--on:light-dark(#1d4fa0,#8dbbff);--ont:light-dark(#fff,#0c2350);--red:light-dark(#c22f1d,#ff9a8a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:#fff;font:19px/1.4 "Atkinson Hyperlegible",Verdana,Arial,sans-serif;overflow-x:clip}
@@ -61,22 +61,21 @@ a.b,#copy{display:grid;place-items:center;text-align:center;line-height:1.15;fon
 /* palabra */
 .rw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;max-width:310px;margin:0 auto 5px}
 .rw span{aspect-ratio:1.42;display:grid;place-items:center;border-radius:9px;background:var(--cell);font-weight:700;font-size:29px}
-.rw .a{background:#1d4fa0;color:#fff}.rw .p{background:var(--sun);color:#0c2350}.rw .n{background:light-dark(#8b95aa,#0c1d40);color:#fff}.rw .cur{box-shadow:inset 0 0 0 3px var(--blue)}
+#play .a{background:var(--si);color:#fff}#play .p{background:var(--casi);color:#0c2350}#play .n{background:var(--no);color:#fff}.rw .cur{box-shadow:inset 0 0 0 3px var(--blue)}
 .kb{display:grid;gap:6px;margin-top:4px}.kb div{display:flex;gap:4px;justify-content:center}
 .kb button{flex:1 1 0;max-width:52px;min-height:48px;padding:0;border-radius:8px;background:var(--cell);font-size:21px}.kb .del{flex:1.7;max-width:80px;font-size:16px}
-.kb .a{background:#1d4fa0;color:#fff}.kb .p{background:var(--sun);color:#0c2350}.kb .n{background:light-dark(#8b95aa,#0c1d40);color:#fff}
-.key{display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:center;font-size:15px;margin-bottom:8px}.key i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.key{display:grid;grid-template-columns:repeat(3,auto);gap:6px;justify-content:center;margin-bottom:10px;font-size:15px;font-weight:700;text-align:center;line-height:1.1}.key span{padding:7px 9px;border-radius:8px}
 /* grupos */
-.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gr button{background:var(--cell);min-height:68px;padding:2px;font-size:clamp(14px,4.3vw,20px);line-height:1.1}.gr .on{background:#1d4fa0;color:#fff}.gr .tip{box-shadow:0 0 0 4px var(--sun)}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gr button{background:var(--cell);min-height:68px;padding:2px;font-size:clamp(14px,4.3vw,20px);line-height:1.1}.gr .on{background:var(--on);color:var(--ont)}.gr .tip{box-shadow:0 0 0 4px var(--sun)}
 .ok{border-radius:14px;padding:10px;text-align:center;margin-bottom:8px;font-size:18px;line-height:1.25;color:#0c2350}.ok b{display:block;font-size:20px}
 /* suma */
 .su{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:380px;margin:auto}
-.su button{aspect-ratio:1;min-height:0;padding:0;font-size:34px;background:var(--cell)}.su .on{background:#1d4fa0;color:#fff}.su .tip{box-shadow:0 0 0 5px var(--sun)}
+.su button{aspect-ratio:1;min-height:0;padding:0;font-size:34px;background:var(--cell)}.su .on{background:var(--on);color:var(--ont)}.su .tip{box-shadow:0 0 0 5px var(--sun)}
 .su span{aspect-ratio:1;border-radius:14px;border:2px dashed light-dark(#c3d0ea,#36559a)}
 .obj{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:21px;margin-bottom:12px}.obj b{background:var(--sun);color:#0c2350;border-radius:12px;padding:2px 16px;font-size:38px;line-height:1.25}
 /* crucigrama */
 .cr{display:grid;gap:3px;margin:auto}.cr button{position:relative;aspect-ratio:1;min-height:0;padding:0;border-radius:6px;background:var(--cell);font-size:clamp(19px,6vw,27px);line-height:1}
-.cr .l{background:light-dark(#bcd2f7,#3a62ad)}.cr .s{background:var(--sun);color:#0c2350}.cr .k{background:#1d4fa0;color:#fff}.cr .bad{color:var(--red)}.cr small{position:absolute;top:2px;left:4px;font-size:13px;line-height:1;font-weight:400}
+.cr .l{background:light-dark(#bcd2f7,#3a62ad)}.cr .s{background:var(--sun);color:#0c2350}.cr .k{background:var(--si);color:#fff}.cr .bad{color:var(--red)}.cr small{position:absolute;top:2px;left:4px;font-size:13px;line-height:1;font-weight:400}
 .cl{display:grid;grid-template-columns:50px minmax(0,1fr) 50px;gap:8px;align-items:center;margin:10px 0 6px;text-align:center;line-height:1.2;min-height:62px}.cl button{background:var(--cell);font-size:26px;padding:0;height:62px}
 </style>
 <div class="w" id="play" hidden>
@@ -95,10 +94,10 @@ const antes=(k,n)=>new Date(Date.parse(k+'T00:00Z')-n*864e5).toISOString().slice
 const mem={},store={get(k){try{return JSON.parse(localStorage.getItem(k))||mem[k]}catch{return mem[k]}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const T='<path fill="#fff" d="M0 0h66v66H0z"/>',tx=(x,y,t,f,s=22)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Verdana,sans-serif" font-weight="700" font-size="${s}" fill="${f}">${t}</text>`;
 const J=[
- ['palabra','La palabra','Cinco letras. Te damos la primera.',T+'<path fill="#1d4fa0" d="M5 18h27v30H5z"/><path fill="#ffc928" d="M34 18h27v30H34z"/>'+tx(18.500,41,'A','#fff')+tx(47.500,41,'Z','#0c2350'),'Adivina la palabra del día. Tienes seis intentos y la primera letra puesta.'],
+ ['palabra','La palabra','Adivina una palabra de cinco letras.',T+'<path fill="#1d4fa0" d="M5 18h27v30H5z"/><path fill="#ffc928" d="M34 18h27v30H34z"/>'+tx(18.500,41,'A','#fff')+tx(47.500,41,'Z','#0c2350'),'Adivina la palabra del día. Tienes seis intentos. Los colores te dicen cómo vas.'],
  ['grupos','Los tres grupos','Junta las palabras de cuatro en cuatro.','<path fill="#ffc928" d="M0 0h66v22H0z"/><path fill="#fff" d="M0 22h66v22H0z"/><path fill="#3f86dd" d="M0 44h66v22H0z"/><g fill="#0c2350">'+[11,33,55].map(y=>[12,26,40,54].map(x=>`<circle cx="${x}" cy="${y}" r="4.500"/>`).join('')).join('')+'</g>','Hay tres grupos de cuatro palabras. Toca las cuatro que van juntas y pulsa Comprobar.'],
  ['suma','Suma y vacía','Junta números de dos en dos.','<path fill="#1d4fa0" d="M0 0h66v66H0z"/><rect x="5" y="7" width="26" height="26" rx="5" fill="#fff"/><rect x="35" y="7" width="26" height="26" rx="5" fill="#fff"/><rect x="13" y="38" width="40" height="22" rx="5" fill="#ffc928"/>'+tx(18,28,7,'#0c2350')+tx(48,28,5,'#0c2350')+tx(33,56,12,'#0c2350',19),'Toca dos números que sumen el del día. Desaparecen. Vacía el tablero.'],
- ['crucigrama','Crucigrama','Siete palabras fáciles.','<path fill="#0c2350" d="M0 0h66v66H0z"/><path fill="#fff" d="M23 4h19v19H23zM4 24h18v18H4zM23 24h19v18H23zM43 24h19v18H43zM23 43h19v19H23z"/>'+tx(32.500,20,'M','#1d4fa0',17)+tx(13,39,'P','#1d4fa0',17)+tx(32.500,39,'A','#1d4fa0',17)+tx(52.500,39,'N','#1d4fa0',17)+tx(32.500,59,'R','#1d4fa0',17),'Toca una casilla y escribe. Cada palabra se pone azul cuando está bien.']];
+ ['crucigrama','Crucigrama','Siete palabras fáciles.','<path fill="#0c2350" d="M0 0h66v66H0z"/><path fill="#fff" d="M23 4h19v19H23zM4 24h18v18H4zM23 24h19v18H23zM43 24h19v18H43zM23 43h19v19H23z"/>'+tx(32.500,20,'M','#1d4fa0',17)+tx(13,39,'P','#1d4fa0',17)+tx(32.500,39,'A','#1d4fa0',17)+tx(52.500,39,'N','#1d4fa0',17)+tx(32.500,59,'R','#1d4fa0',17),'Toca una casilla y escribe. Cada palabra se pone verde cuando está bien.']];
 let day,today,S,G,yo=null,R={},casa='',cur=null,sel=null,dir=0,pick=[],buf='';
 const est=n=>'★'.repeat(n)+'☆'.repeat(3-n),pt=k=>S[k].st||0,total=()=>J.reduce((a,j)=>a+pt(j[0]),0);
 const save=()=>store.set('ratito2:'+yo+':'+day,S),say=t=>$('msg').textContent=t||'';
@@ -184,11 +183,11 @@ const pinta=(g,s)=>{const r=Array(5).fill('n'),q=[...s];[...g].forEach((l,i)=>{i
 const V={
 palabra(){
   const s=S.palabra,w=G.palabra,c={},rk={n:1,p:2,a:3};
-  let h='<div class="key"><span><i style="background:#1d4fa0"></i>en su sitio</span><span><i style="background:#ffc928"></i>en otro sitio</span><span><i style="background:#8b95aa"></i>no está</span></div>';
+  let h='<div class="key"><span class="a">En su sitio</span><span class="p">En otro sitio</span><span class="n">No está</span></div>';
   for(let i=0;i<6;i++){
-    const g=s.l[i],act=i===s.l.length&&!s.st,t=g||(act?(w[0]+buf).padEnd(5):'     '),p=g&&pinta(g,w);
+    const g=s.l[i],act=i===s.l.length&&!s.st,t=g||(act?buf.padEnd(5):'     '),p=g&&pinta(g,w);
     if(g)[...g].forEach((l,j)=>{if(!c[l]||rk[p[j]]>rk[c[l]])c[l]=p[j]});
-    h+=`<div class="rw">${[...t].map((l,j)=>`<span class="${p?p[j]:act&&j===buf.length+1?'cur':''}">${l===' '&&act&&s.h.includes(j)?`<span style="opacity:.45;background:none">${U(w[j])}</span>`:U(l)}</span>`).join('')}</div>`;
+    h+=`<div class="rw">${[...t].map((l,j)=>`<span class="${p?p[j]:act&&j===buf.length?'cur':''}">${l===' '&&act&&s.h.includes(j)?`<span style="opacity:.45;background:none">${U(w[j])}</span>`:U(l)}</span>`).join('')}</div>`;
   }
   $('area').innerHTML=h;$('pad').innerHTML=s.st?'':teclas(c)+'<div class="acts"><button data-a="hint">Pista</button><button data-a="ok" class="pr">Enviar</button></div>';
   if(s.st&&!$('msg').textContent)say('La palabra era '+U(w)+'.');
@@ -216,7 +215,7 @@ const pal=()=>{const c=G.crucigrama.ws.filter(x=>x.cel.includes(sel));return c.f
 const draw=()=>{V[cur]();fin()};
 function letra(l){
   if(pt(cur))return;
-  if(cur==='palabra'){say('');if(l==='<')buf=buf.slice(0,-1);else if(buf.length<4)buf+=l;return draw()}
+  if(cur==='palabra'){say('');if(l==='<')buf=buf.slice(0,-1);else if(buf.length<5)buf+=l;return draw()}
   if(cur!=='crucigrama')return;
   const{ws,sol}=G.crucigrama,b=S.crucigrama.b,w=pal(),k=w.cel.indexOf(sel);
   const fija=i=>ws.some(x=>x.cel.includes(i)&&x.cel.every(j=>b[j]===sol[j]));say('');
@@ -237,10 +236,10 @@ function par(i){
 }
 const A={
 palabra:{
-  ok(){const s=S.palabra,w=G.palabra,g=w[0]+buf;if(g.length<5)return say('Faltan letras.');if(!cinco.has(g))return say(U(g)+' no está en el diccionario.');if(s.l.includes(g))return say('Esa ya la has probado.');
+  ok(){const s=S.palabra,w=G.palabra,g=buf;if(g.length<5)return say('Faltan letras.');if(!cinco.has(g))return say(U(g)+' no está en el diccionario.');if(s.l.includes(g))return say('Esa ya la has probado.');
     s.l.push(g);buf='';save();const n=s.l.length;
     if(g===w)gana('palabra',Math.max(1,(n<5?3:2)-(s.h.length?1:0)),'¡'+U(w)+'! La has acertado.');else if(n===6)gana('palabra',1,'La palabra era '+U(w)+'.');draw()},
-  hint(){const s=S.palabra,w=G.palabra,i=[1,2,3,4].find(j=>!s.h.includes(j)&&!s.l.some(g=>g[j]===w[j]));if(i===undefined)return say('Ya tienes todas las letras.');s.h.push(i);save();say(`La letra ${i+1} es la ${U(w[i])}.`);draw()}},
+  hint(){const s=S.palabra,w=G.palabra,i=[0,1,2,3,4].find(j=>!s.h.includes(j)&&!s.l.some(g=>g[j]===w[j]));if(i===undefined)return say('Ya tienes todas las letras.');s.h.push(i);save();say(`La letra ${i+1} es la ${U(w[i])}.`);draw()}},
 grupos:{
   ok(){const s=S.grupos,g=G.grupos.g,m=g.map(x=>x.w.filter(w=>pick.includes(w)).length),i=m.indexOf(4);if(pick.length<4)return;
     if(i>=0){s.ok.push(i);pick=[];say('¡Eso es! '+g[i].t+'.');if(s.ok.length===2)s.ok.push([0,1,2].find(x=>!s.ok.includes(x)));save();if(s.ok.length===3)gana('grupos',s.e<2?3:s.e<4?2:1,'¡Los tres grupos!')}
